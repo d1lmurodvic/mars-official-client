@@ -193,9 +193,7 @@ export default function SitePage({
             <p className="text-lg font-black uppercase tracking-[0.28em] text-slate-950 sm:text-xl">
               Mars IT
             </p>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-              {getCourseLine(content, lang)}
-            </p>
+         
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex">
@@ -748,9 +746,7 @@ export default function SitePage({
               </div>
               <div>
                 <p className="text-lg font-black uppercase tracking-[0.28em] text-slate-950">Mars IT</p>
-                <p className="mt-1 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  {getCourseLine(content, lang)}
-                </p>
+            
               </div>
             </div>
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-600">
