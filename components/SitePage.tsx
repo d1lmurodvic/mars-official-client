@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   BookOpen,
@@ -193,7 +192,7 @@ export default function SitePage({
             <p className="text-lg font-black uppercase tracking-[0.28em] text-slate-950 sm:text-xl">
               Mars IT
             </p>
-         
+          
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex">
@@ -734,21 +733,10 @@ export default function SitePage({
       <footer className="border-t border-slate-200 bg-white px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_0.9fr_0.9fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/60">
-                <Image
-                  src={IMAGES.logo}
-                  alt="Mars IT logo"
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="text-lg font-black uppercase tracking-[0.28em] text-slate-950">Mars IT</p>
-            
-              </div>
-            </div>
+            <p className="text-lg font-black uppercase tracking-[0.28em] text-slate-950">Mars IT</p>
+            <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+              {getCourseLine(content, lang)}
+            </p>
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-600">
               {content.footer.description}
             </p>
