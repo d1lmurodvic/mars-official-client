@@ -1,0 +1,75 @@
+<svg width="960" height="760" viewBox="0 0 960 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="760" rx="52" fill="url(#bg)"/>
+  <circle cx="786" cy="136" r="76" fill="#FFE0BE" fill-opacity="0.22"/>
+  <circle cx="786" cy="136" r="118" stroke="#FFD8AE" stroke-opacity="0.28" stroke-width="2"/>
+  <path d="M54 628C210 566 340 542 480 542C640 542 748 596 906 596V760H54V628Z" fill="#261108"/>
+  <path d="M88 662C220 610 352 594 484 594C626 594 734 628 872 646V760H88V662Z" fill="#351709"/>
+  <g>
+    <rect x="110" y="148" width="258" height="194" rx="28" fill="#FFF7EC"/>
+    <rect x="128" y="166" width="222" height="158" rx="22" fill="#241108"/>
+    <rect x="144" y="182" width="190" height="126" rx="18" fill="url(#card1)"/>
+    <circle cx="192" cy="220" r="18" fill="#FFF1DE"/>
+    <path d="M182 254C200 236 232 230 256 242C282 255 296 282 292 308" stroke="#FFF1DE" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="298" cy="216" r="8" fill="#FFD1A0"/>
+    <circle cx="316" cy="234" r="8" fill="#FFD1A0"/>
+  </g>
+  <g>
+    <rect x="390" y="104" width="236" height="170" rx="26" fill="#FFF7EC"/>
+    <rect x="406" y="122" width="204" height="138" rx="20" fill="#2B1409"/>
+    <rect x="424" y="140" width="168" height="102" rx="18" fill="url(#card2)"/>
+    <path d="M450 198H566" stroke="#FFF4E6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M450 222H534" stroke="#FFD7B0" stroke-width="10" stroke-linecap="round"/>
+    <rect x="514" y="164" width="48" height="28" rx="14" fill="#FFF4E6" fill-opacity="0.8"/>
+  </g>
+  <g>
+    <rect x="648" y="198" width="196" height="148" rx="24" fill="#FFF7EC"/>
+    <rect x="664" y="214" width="164" height="116" rx="18" fill="#261108"/>
+    <rect x="682" y="232" width="128" height="80" rx="16" fill="url(#card3)"/>
+    <path d="M716 260L742 280L774 248" stroke="#FFF4E6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="742" cy="272" r="24" stroke="#FFF4E6" stroke-width="6"/>
+  </g>
+  <g>
+    <rect x="190" y="410" width="560" height="154" rx="34" fill="#FFF3E1"/>
+    <rect x="220" y="440" width="200" height="94" rx="28" fill="#EA580C"/>
+    <rect x="448" y="440" width="122" height="94" rx="28" fill="#FFB56A"/>
+    <rect x="594" y="440" width="126" height="94" rx="28" fill="#2D160B"/>
+    <path d="M252 488H386" stroke="#FFF6EC" stroke-width="10" stroke-linecap="round"/>
+    <path d="M480 488H538" stroke="#7A3A1C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M626 488H688" stroke="#FFE1BC" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="94" y="484" width="180" height="180" rx="70" fill="#FFDDB7"/>
+    <path d="M116 584C120 520 150 488 184 488C218 488 246 518 252 584C232 556 210 544 184 544C158 544 136 556 116 584Z" fill="#2A1409"/>
+    <path d="M134 626C134 584.026 168.026 550 210 550H222C263.974 550 298 584.026 298 626V664H134V626Z" fill="#FF8B2B"/>
+    <circle cx="162" cy="584" r="8" fill="#2B170C"/>
+    <circle cx="224" cy="584" r="8" fill="#2B170C"/>
+    <path d="M173 618C187 628 205 628 218 618" stroke="#2B170C" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="690" y="472" width="176" height="176" rx="66" fill="#FFDDB7"/>
+    <path d="M712 570C716 510 744 482 778 482C810 482 838 510 844 570C824 542 804 530 778 530C752 530 732 542 712 570Z" fill="#5E2B14"/>
+    <path d="M730 616C730 578.445 760.445 548 798 548H806C843.555 548 874 578.445 874 616V648H730V616Z" fill="#C2612F"/>
+    <circle cx="756" cy="572" r="8" fill="#2B170C"/>
+    <circle cx="816" cy="572" r="8" fill="#2B170C"/>
+    <path d="M768 603C780 612 796 612 808 603" stroke="#2B170C" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="108" y1="42" x2="814" y2="718" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8EF"/>
+      <stop offset="0.5" stop-color="#FFD5A8"/>
+      <stop offset="1" stop-color="#FF9D52"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="144" y1="182" x2="334" y2="308" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97316"/>
+      <stop offset="1" stop-color="#6C2A11"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="424" y1="140" x2="592" y2="242" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB15E"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="682" y1="232" x2="810" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8B2B"/>
+      <stop offset="1" stop-color="#5E2B14"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: "https://marsit.uz/",
+      url: "https://marsit.uz/uz",
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,

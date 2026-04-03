@@ -3,6 +3,9 @@ const toHighRes = (src: string) => src.replace("__-__resize__20x__", "__");
 export const IMAGES = {
   logo: "https://img.hhcdn.ru/employer-logo-round/5922378.jpeg",
   hero: "https://marsit.uz/images/tild6130-3462-4966-a366-613961623962__group_1000004774.webp",
+  illustrationHero: "/illustrations/mars-hero-scene.svg",
+  illustrationProjects: "/illustrations/mars-project-lab.svg",
+  illustrationCampus: "/illustrations/mars-campus-orbit.svg",
   whoFor: "https://marsit.uz/images/tild6639-3230-4536-a461-323339393332__mars_itda_oqish_kiml.webp",
   classroom1: "https://marsit.uz/images/tild6533-3166-4531-a537-623432303863__group_1000004760.webp",
   classroom2: "https://marsit.uz/images/tild6132-3539-4038-b663-323630663061__group_1000004759.webp",

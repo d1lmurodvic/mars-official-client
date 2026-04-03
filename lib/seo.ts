@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IMAGES } from "../app/content";
-import { DEFAULT_LANG, getSiteContent, type Lang } from "./translations";
+import { getLocalePath, getSiteContent, type Lang } from "./translations";
 
 const keywordExpansions: Record<Lang, string[]> = {
   uz: [
@@ -36,10 +36,6 @@ const keywordExpansions: Record<Lang, string[]> = {
   ],
 };
 
-function getLocalePath(lang: Lang) {
-  return lang === DEFAULT_LANG ? "/" : `/${lang}`;
-}
-
 export function buildPageMetadata(lang: Lang): Metadata {
   const content = getSiteContent(lang);
   const pathname = getLocalePath(lang);
@@ -51,7 +47,8 @@ export function buildPageMetadata(lang: Lang): Metadata {
     alternates: {
       canonical: pathname,
       languages: {
-        "uz-UZ": "/",
+        "x-default": "/uz",
+        "uz-UZ": "/uz",
         "ru-RU": "/ru",
         "en-US": "/en",
       },
