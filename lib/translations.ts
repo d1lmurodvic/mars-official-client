@@ -16,47 +16,6 @@ export function resolveLang(value: string | string[] | undefined): Lang {
   return SUPPORTED_LANGS.includes(candidate as Lang) ? (candidate as Lang) : DEFAULT_LANG;
 }
 
-export function getLocalePath(lang: Lang) {
-  return `/${lang}`;
-}
-
-type Metric = {
-  value: string;
-  label: string;
-};
-
-type Branch = {
-  id: string;
-  name: string;
-  address: string;
-  image: string;
-  imageClassName: string;
-};
-
-type Person = {
-  name: string;
-  role: string;
-  image: string;
-  imageClassName: string;
-};
-
-type ProjectCard = {
-  title: string;
-  track: string;
-  age: string;
-  description: string;
-};
-
-type RoadmapStep = {
-  stage: string;
-  title: string;
-  description: string;
-};
-
-type FeatureIcon = "gamepad" | "users" | "laptop" | "dashboard" | "check" | "calendar";
-type CourseIcon = "globe" | "server" | "gamepad" | "sparkles";
-type PlatformVisual = "screen" | "portrait" | "icon";
-
 export type SiteContent = {
   seo: {
     title: string;
@@ -70,22 +29,18 @@ export type SiteContent = {
     menuOpen: string;
     menuClose: string;
     languages: string;
-    theme: string;
-    lightMode: string;
-    darkMode: string;
   };
   navItems: Array<{ href: string; label: string }>;
   hero: {
-    badge: string;
-    title: string;
-    accent: string;
+    ageBadge: string;
+    titleLines: [string, string, string];
     description: string;
     primaryCta: string;
-    secondaryCta: string;
-    trustItems: string[];
-    metrics: Metric[];
-    orbitLabel: string;
-    orbitItems: string[];
+    freeTest: string;
+    cardEyebrow: string;
+    cardTitle: string;
+    cardDescription: string;
+    stats: Array<{ value: string; label: string }>;
     imageAlt: string;
   };
   about: {
@@ -100,7 +55,6 @@ export type SiteContent = {
     title: string;
     description: string;
     bullets: string[];
-    facts: Metric[];
     cta: string;
   };
   features: {
@@ -108,10 +62,25 @@ export type SiteContent = {
     title: string;
     description: string;
     items: Array<{
-      icon: FeatureIcon;
+      icon: "gamepad" | "users" | "laptop" | "dashboard" | "check" | "calendar";
       title: string;
       description: string;
     }>;
+  };
+  platform: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    items: Array<{
+      title: string;
+      description: string;
+      image: string;
+      badge: string;
+      visual: "screen" | "portrait" | "icon";
+      frameClassName: string;
+      imageClassName: string;
+    }>;
+    helper: string;
   };
   courses: {
     eyebrow: string;
@@ -127,72 +96,55 @@ export type SiteContent = {
       age: string;
       accent: string;
       badge: string;
-      icon: CourseIcon;
+      icon: "globe" | "server" | "gamepad" | "sparkles";
     }>;
     includedTitle: string;
     includedItems: string[];
-  };
-  roadmap: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    steps: RoadmapStep[];
-  };
-  platform: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: Array<{
-      title: string;
-      description: string;
-      image: string;
-      badge: string;
-      visual: PlatformVisual;
-      frameClassName: string;
-      imageClassName: string;
-    }>;
-    helper: string;
-  };
-  projects: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    illustrationAlt: string;
-    items: ProjectCard[];
-    cta: string;
-  };
-  campus: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    tourBadge: string;
-    tourTitle: string;
-    tourDescription: string;
-    illustrationAlt: string;
-    stats: Metric[];
-    highlights: string[];
-    register: string;
-    branches: Branch[];
   };
   team: {
     eyebrow: string;
     title: string;
     description: string;
-    founders: Person[];
+    founders: Array<{
+      name: string;
+      role: string;
+      image: string;
+      imageClassName: string;
+    }>;
     teachersEyebrow: string;
-    teachersTitle: string;
-    teachers: Person[];
+    teacherTitles: {
+      uz: string;
+      ru: string;
+      en: string;
+    };
+    teachers: Array<{
+      name: string;
+      role: string;
+      image: string;
+      imageClassName: string;
+    }>;
   };
   testimonials: {
     eyebrow: string;
     title: string;
     description: string;
     roleLabel: string;
-    stats: Metric[];
     items: Array<{
       name: string;
       quote: string;
-      result: string;
+    }>;
+  };
+  branches: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    register: string;
+    items: Array<{
+      id: string;
+      name: string;
+      address: string;
+      image: string;
+      imageClassName: string;
     }>;
   };
   faq: {
@@ -237,7 +189,7 @@ export type SiteContent = {
     trustItems: string[];
     copyright: string;
     quickCta: string;
-    courseLine: string;
+    courseLine?: string;
   };
 };
 
@@ -261,51 +213,51 @@ const sharedPlatformItems = [
     image: IMAGES.onlinePlatform,
     visual: "screen" as const,
     frameClassName:
-      "bg-[linear-gradient(180deg,_rgba(255,249,240,0.96)_0%,_rgba(255,226,194,0.92)_100%)]",
+      "bg-[linear-gradient(180deg,_#f8fbff_0%,_#e0f2fe_100%)] ring-1 ring-white/70 shadow-[0_30px_90px_-60px_rgba(37,99,235,0.55)]",
     imageClassName: "object-contain p-5 sm:p-7",
   },
   {
     image: IMAGES.secondTeacher,
     visual: "portrait" as const,
     frameClassName:
-      "bg-[linear-gradient(180deg,_rgba(255,243,230,0.96)_0%,_rgba(255,218,176,0.9)_100%)]",
+      "bg-[linear-gradient(180deg,_#eef6ff_0%,_#dbeafe_100%)] ring-1 ring-white/70 shadow-[0_30px_90px_-60px_rgba(59,130,246,0.55)]",
     imageClassName: "object-contain object-bottom p-6 sm:p-8",
   },
   {
     image: IMAGES.personalPlan,
     visual: "icon" as const,
     frameClassName:
-      "bg-[radial-gradient(circle_at_top,_rgba(255,172,104,0.28),_transparent_42%),linear-gradient(180deg,_rgba(255,252,247,0.98)_0%,_rgba(255,233,206,0.94)_100%)]",
+      "bg-[radial-gradient(circle_at_top,_rgba(96,165,250,0.25),_transparent_42%),linear-gradient(180deg,_#ffffff_0%,_#eff6ff_100%)] ring-1 ring-blue-100 shadow-[0_30px_90px_-60px_rgba(37,99,235,0.4)]",
     imageClassName: "object-contain p-12 sm:p-16",
   },
   {
     image: IMAGES.monthlyReport,
     visual: "icon" as const,
     frameClassName:
-      "bg-[radial-gradient(circle_at_top,_rgba(255,187,122,0.22),_transparent_38%),linear-gradient(180deg,_rgba(255,252,247,0.98)_0%,_rgba(255,238,219,0.94)_100%)]",
+      "bg-[radial-gradient(circle_at_top,_rgba(14,165,233,0.18),_transparent_40%),linear-gradient(180deg,_#ffffff_0%,_#f0f9ff_100%)] ring-1 ring-sky-100 shadow-[0_30px_90px_-60px_rgba(14,165,233,0.38)]",
     imageClassName: "object-contain p-12 sm:p-16",
   },
 ] as const;
 
-const sharedCourseStyle = [
+const sharedCourses = [
   {
-    accent: "from-[#f97316] via-[#fb923c] to-[#fdba74]",
-    badge: "bg-orange-100 text-orange-700 ring-orange-200",
+    accent: "from-blue-600 to-sky-500",
+    badge: "bg-blue-50 text-blue-700 ring-blue-200",
     icon: "globe" as const,
   },
   {
-    accent: "from-[#f59e0b] via-[#f97316] to-[#ea580c]",
-    badge: "bg-amber-100 text-amber-700 ring-amber-200",
+    accent: "from-cyan-600 to-teal-500",
+    badge: "bg-cyan-50 text-cyan-700 ring-cyan-200",
     icon: "server" as const,
   },
   {
-    accent: "from-[#ff8a35] via-[#ff6b2c] to-[#ff4d1c]",
-    badge: "bg-orange-100 text-orange-700 ring-orange-200",
+    accent: "from-emerald-600 to-lime-500",
+    badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
     icon: "gamepad" as const,
   },
   {
-    accent: "from-[#fb923c] via-[#f97316] to-[#facc15]",
-    badge: "bg-orange-100 text-orange-700 ring-orange-200",
+    accent: "from-orange-500 to-amber-400",
+    badge: "bg-orange-50 text-orange-700 ring-orange-200",
     icon: "sparkles" as const,
   },
 ] as const;
@@ -385,342 +337,215 @@ const sharedBranches = [
 const translations: Record<Lang, SiteContent> = {
   uz: {
     seo: {
-      title: "Mars IT School | Toshkentda bolalar uchun zamonaviy IT maktab",
+      title: "Mars IT School | Bolalar uchun dasturlash kurslari Toshkentda",
       description:
-        "9 yoshdan 17 yoshgacha bolalar uchun Mars uslubidagi dasturlash kurslari. Toshkent bo'ylab filiallar, ota-onalar nazorati, real loyihalar va bepul diagnostika.",
+        "9 yoshdan 17 yoshgacha bolalar uchun zamonaviy dasturlash kurslari. Toshkent bo'ylab 7 ta filial va bepul proforientatsion test.",
       keywords: [
+        "Mars IT",
         "Mars IT School",
-        "Toshkent IT maktab",
-        "bolalar uchun dasturlash kurslari",
-        "robototexnika va game dev",
-        "ota-onalar uchun nazorat tizimi",
-        "front end va back end kurslari",
+        "dasturlash kurslari",
+        "bolalar uchun IT",
+        "Toshkent",
+        "coding for kids",
       ],
       locale: "uz_UZ",
     },
     navbar: {
       brand: "Mars IT School",
-      register: "Sinovga yozilish",
+      register: "Ro'yxatdan o'tish",
       menuOpen: "Menyuni ochish",
       menuClose: "Menyuni yopish",
       languages: "Til",
-      theme: "Mavzu",
-      lightMode: "Yorug'",
-      darkMode: "Mars rejimi",
     },
     navItems: [
-      { href: "#about", label: "Nima uchun Mars" },
+      { href: "#about", label: "Biz haqimizda" },
       { href: "#courses", label: "Kurslar" },
-      { href: "#roadmap", label: "Yo'l xaritasi" },
+      { href: "#team", label: "Jamoa" },
       { href: "#branches", label: "Filiallar" },
-      { href: "#faq", label: "Savollar" },
+      { href: "#faq", label: "Savol-javob" },
     ],
     hero: {
-      badge: "9-17 yosh uchun Mars atmosferasidagi IT maktab",
-      title: "Farzandingizning ilk texnologik missiyasini",
-      accent: "Mars IT bilan boshlang",
+      ageBadge: "9 yoshdan 17 yoshgacha",
+      titleLines: ["Farzandingizni", "IT mutaxassisi", "sifatida tayyorlang"],
       description:
-        "Mars IT School bolalarni qiziqishdan real ko'nikmaga olib chiqadi: amaliy loyihalar, ota-onalar uchun nazorat paneli, mentorlar yordami va Toshkent bo'ylab qulay filiallar bitta ekotizimda jamlangan.",
-      primaryCta: "Bepul diagnostikaga yoziling",
-      secondaryCta: "Telefon orqali maslahat",
-      trustItems: [
-        "Ota-onalar uchun tushunarli progress hisobotlari",
-        "Noutbuk bilan ta'minlangan zamonaviy darslar",
-        "Mars va kosmos ruhidagi yorqin muhit",
-      ],
-      metrics: [
-        { value: "1000+", label: "o'quvchi" },
-        { value: "7 ta", label: "Toshkent filiali" },
+        "Bolalar uchun zamonaviy dasturlash kurslari. O'yin orqali o'rganish, real loyihalar, ota-onalar nazorati va professional o'qituvchilar bitta ekotizimda.",
+      primaryCta: "Bepul darsga yoziling",
+      freeTest: "Proforientatsion test bepul",
+      cardEyebrow: "Nega biz",
+      cardTitle: "1000+ o'quvchi va 7 ta filial",
+      cardDescription:
+        "Dars sifati, nazorat tizimi va kuchli jamoa tufayli ota-onalar bizni tanlaydi.",
+      stats: [
         { value: "4+ yil", label: "tajriba" },
-        { value: "95%", label: "ota-onalar tavsiyasi" },
+        { value: "7 ta", label: "filial" },
+        { value: "1000+", label: "o'quvchi" },
+        { value: "95%", label: "mamnunlik" },
       ],
-      orbitLabel: "Flagship landing uchun yangi bloklar",
-      orbitItems: ["AI illustratsiyalar", "Campus navigator", "Parent trust UX"],
-      imageAlt: "Mars uslubidagi o'zbek oila va o'quvchi qahramonlari bilan hero illustratsiya",
+      imageAlt: "Mars IT School asosiy qahramon rasmi",
     },
     about: {
-      showcaseLabel: "Mars ekotizimi",
+      showcaseLabel: "Kim uchun",
       showcaseItems: [
         {
           ...sharedShowcase[0],
-          alt: "Mars ITdagi amaliy loyiha darsi",
-          title: "Real loyiha asosidagi darslar",
+          alt: "Mars ITdagi amaliy mashg'ulot jarayoni",
+          title: "Amaliy loyiha darslari",
         },
         {
           ...sharedShowcase[1],
-          alt: "Mars ITdagi jamoaviy o'quv muhiti",
-          title: "Do'stona va nazorat qilinadigan muhit",
+          alt: "Mars ITdagi jamoaviy dars muhiti",
+          title: "Jamoaviy va qiziqarli darslar",
         },
       ],
-      eyebrow: "Nima uchun Mars?",
-      title: "Ota-onalar ishonadigan, bolalar sevib qatnaydigan ta'lim muhiti",
+      eyebrow: "Kim uchun?",
+      title: "Mars ITda o'qish kimlar uchun?",
       description:
-        "Mars ITda dars faqat kod yozish bilan tugamaydi. Bu yerda bola o'z qiziqishini saqlab qoladi, ustoz bilan aloqa uzilmaydi va ota-ona har oy natijani raqamlar bilan ko'radi.",
+        "Darslar 9 yoshdan 17 yoshgacha bo'lgan bolalar uchun mo'ljallangan. Ayniqsa kompyuterga qiziqadigan, o'yinlardan ilhom oladigan va kelajak kasbini erta topmoqchi bo'lgan o'quvchilar uchun juda mos.",
       bullets: [
-        "Har bir bosqichda yoshga mos metodika va aniq yo'nalish beriladi.",
-        "Farzandning qiziqishi tez pasayib ketmasligi uchun amaliy topshiriqlar ko'p ishlatiladi.",
-        "Ota-onalar Space platformasi orqali uy vazifasi, attendance va progressni kuzatadi.",
+        "Qiziqishni bilimga aylantiradigan amaliy darslar.",
+        "Boshlang'ich va o'rta darajadagi yo'nalishlar.",
+        "Yoshga mos metodika va muntazam nazorat.",
       ],
-      facts: [
-        { value: "12 ta", label: "oylik dars" },
-        { value: "2 mentor", label: "asosiy va yordamchi ustoz" },
-        { value: "1 platforma", label: "ota-ona va bola uchun nazorat" },
-      ],
-      cta: "Farzandim uchun yo'nalish tanlash",
+      cta: "Sinov darsiga yozilish",
     },
     features: {
       eyebrow: "Afzalliklar",
-      title: "Konversiyani oshiradigan haqiqiy ishonch omillari",
+      title: "Nima uchun Mars IT?",
       description:
-        "Landing'da nafaqat chiroyli dizayn, balki ota-onani qaror qabul qilishga olib boradigan aniq dalillar va xizmat paketlari ko'rsatiladi.",
+        "Kursning kuchli tomoni faqat dars emas, balki natijaga olib boradigan to'liq o'quv muhiti ekanida.",
       items: [
         {
           icon: "gamepad",
-          title: "Gamified learning",
-          description: "Bolalar uchun murakkab mavzular qiziqarli missiya va topshiriqlarga aylantiriladi.",
+          title: "O'yin orqali o'rganish",
+          description:
+            "Dasturlashni bolalar uchun qiziqarli va tushunarli amaliy jarayonga aylantiramiz.",
         },
         {
           icon: "users",
-          title: "Kuchli mentorlar",
-          description: "Amaldagi developerlar va metodistlar darsni natija va tartib bilan olib boradi.",
+          title: "Tajribali ustozlar",
+          description: "Darslarni kamida 5 yillik tajribaga ega amaldagi mutaxassislar olib boradi.",
         },
         {
           icon: "laptop",
-          title: "Tayyor o'quv muhiti",
-          description: "Noutbuk, internet, dars materiali va platforma bir joyda tayyor turadi.",
+          title: "Noutbuk taqdim etiladi",
+          description: "O'quvchida shaxsiy noutbuk bo'lmasa ham darsni boshlash mumkin.",
         },
         {
           icon: "dashboard",
-          title: "Parent dashboard",
-          description: "Har bir darsdan keyin ota-ona jarayonni kuzatishi va savol berishi mumkin.",
+          title: "Ota-onalar nazorati",
+          description: "Bolangizning uy vazifalari, coin'lari va davomati bitta joyda ko'rinadi.",
         },
         {
           icon: "check",
-          title: "Natijaga yo'naltirilgan",
-          description: "Har bir modul amaliy loyiha, sertifikat va keyingi bosqich tavsiyasi bilan yakunlanadi.",
+          title: "Sertifikat",
+          description: "Kursni muvaffaqiyatli yakunlagan o'quvchilarga rasmiy sertifikat beriladi.",
         },
         {
           icon: "calendar",
-          title: "Yil davomida ritm",
-          description: "Ta'til paytida ham qiziqishni yo'qotmaslik uchun ritm saqlanadi va mos guruh tanlanadi.",
-        },
-      ],
-    },
-    courses: {
-      eyebrow: "Kurslar",
-      title: "Farzand qiziqishiga mos Mars yo'nalishini tanlang",
-      description:
-        "Boshlang'ich darajadagi bolalardan tortib aniq IT kasbiga tayyorlanayotgan o'quvchilargacha mos treklar mavjud.",
-      price: "1 090 000 so'm / oy",
-      priceNote: "12 ta dars va platforma bilan",
-      register: "Kursga yozilish",
-      items: [
-        {
-          ...sharedCourseStyle[0],
-          title: "Front-End",
-          description: "HTML, CSS, JavaScript va React orqali dizaynni ishchi interfeysga aylantirish.",
-          level: "Boshlang'ich",
-          age: "10-17 yosh",
-        },
-        {
-          ...sharedCourseStyle[1],
-          title: "Back-End",
-          description: "Node.js, API, ma'lumotlar bazasi va server mantig'i bilan kuchli tayanch.",
-          level: "O'rta daraja",
-          age: "13-17 yosh",
-        },
-        {
-          ...sharedCourseStyle[2],
-          title: "Game Dev",
-          description: "Scratch, Python va o'yin logikasi orqali qiziqishni amaliy loyihaga aylantirish.",
-          level: "Boshlang'ich",
-          age: "9-14 yosh",
-        },
-        {
-          ...sharedCourseStyle[3],
-          title: "Mobile Dev",
-          description: "Mobil ilova fikrlash, UI tuzilmasi va real prototiplar bilan ishlash.",
-          level: "O'rta daraja",
-          age: "13-17 yosh",
-        },
-      ],
-      includedTitle: "Narx ichiga kiradi",
-      includedItems: [
-        "12 ta dars va amaliy mashg'ulot",
-        "Space platformasi va ota-onalar nazorati",
-        "Noutbuk va coworking zona",
-        "Yordamchi mentor va oylik hisobot",
-        "Yakshanba tadbirlari va mini eventlar",
-        "Sertifikat va keyingi bosqich tavsiyasi",
-      ],
-    },
-    roadmap: {
-      eyebrow: "Yo'l xaritasi",
-      title: "Qiziqishdan kasb yo'nalishigacha bo'lgan aniq student journey",
-      description:
-        "Landing ichida ota-onaga farzandi qaysi bosqichdan qayerga o'tishini sodda, vizual va ishonchli tarzda ko'rsatamiz.",
-      steps: [
-        {
-          stage: "01",
-          title: "Diagnostika va qiziqishni aniqlash",
-          description: "Bepul test va suhbat orqali bolaning temperamentiga va qiziqishiga mos trek tanlanadi.",
-        },
-        {
-          stage: "02",
-          title: "Fundament va intizom",
-          description: "Dastlabki haftalarda asosiy tushunchalar, platforma va o'rganish ritmi shakllanadi.",
-        },
-        {
-          stage: "03",
-          title: "Portfolio loyihalari",
-          description: "O'quvchi haqiqiy mini-loyihalar yaratib, natijani ota-onaga ko'rsatadigan bosqichga o'tadi.",
-        },
-        {
-          stage: "04",
-          title: "Keyingi mutaxassislikka yo'nalish",
-          description: "Kurs yakunida kuchli tomonga mos ravishda keyingi trek va rivojlanish rejasi beriladi.",
+          title: "Yil davomida darslar",
+          description: "Mashg'ulotlar yozda ham, qishda ham davom etadi va ritm yo'qolmaydi.",
         },
       ],
     },
     platform: {
-      eyebrow: "Platforma va nazorat",
-      title: "Ota-ona va o'quvchini birlashtiradigan 4 ta asosiy vosita",
+      eyebrow: "Texnologiyalar",
+      title: "4 ta kuchli vosita bilan nazorat",
       description:
-        "Mars ekotizimi darsdan tashqarida ham natijani ushlab turadi: uy vazifasi, hisobot, mentor yordami va shaxsiy reja bitta tizimda.",
-      helper: "Progressni ko'rish, tushunish va tezkor yordam olish uchun yagona oynacha",
+        "O'quvchi va ota-onalar uchun alohida qulaylik yaratadigan vositalar dars sifatini yanada barqaror qiladi.",
+      helper: "Ota-onalar va o'quvchi uchun tushunarli nazorat tizimi",
       items: [
         {
           ...sharedPlatformItems[0],
-          title: "Space platformasi",
-          description: "Uy vazifalari, coin tizimi, materiallar va o'zlashtirish ko'rsatkichlari yagona kabinetda.",
-          badge: "Student + Parent UI",
+          title: "Onlayn platforma",
+          description:
+            "Space platformasida uy vazifalari, coin'lar, dars materiallari va o'zlashtirish ko'rsatkichlari jamlangan.",
+          badge: "Space platformasi",
         },
         {
           ...sharedPlatformItems[1],
           title: "Ikkinchi o'qituvchi",
-          description: "Qoldirilgan dars, uy vazifasi yoki murakkab mavzuda yordam beradigan qo'shimcha mentor mavjud.",
-          badge: "Qo'llab-quvvatlash",
+          description:
+            "Uy vazifasi, tushunilmagan mavzu yoki qoldirilgan darslarda yordam beradigan qo'shimcha mentor mavjud.",
+          badge: "Doimiy yordam",
         },
         {
           ...sharedPlatformItems[2],
-          title: "Shaxsiy rivojlanish rejasi",
-          description: "Har oy bola qayerga qarab ketayotgani va nimani kuchaytirishi kerakligi aniq ko'rsatiladi.",
+          title: "Shaxsiy reja",
+          description:
+            "Har oy o'quvchining natijasi va keyingi bosqichi bo'yicha individual rivojlanish rejasi tuziladi.",
           badge: "Har oy yangilanadi",
         },
         {
           ...sharedPlatformItems[3],
           title: "Oylik hisobot",
-          description: "Ota-ona uchun boladagi o'sish, qiziqish va davomad bo'yicha o'qilishi oson report yuboriladi.",
-          badge: "Ishonch bloki",
+          description:
+            "Ota-onalar farzandining o'sishi, kuchli tomoni va ishlash kerak bo'lgan nuqtalari haqida hisobot oladi.",
+          badge: "Ota-onalar uchun",
         },
       ],
     },
-    projects: {
-      eyebrow: "Student portfolio",
-      title: "Har bir yo'nalish natija beradigan real mini-loyihalarga ulanadi",
-      description:
-        "Yangi landing'da kurslarni faqat tarif sifatida emas, balki o'quvchi yaratib chiqadigan natijalar bilan ko'rsatish konversiyani kuchaytiradi.",
-      illustrationAlt: "Mars laboratoriyasida loyihalar ustida ishlayotgan o'quvchilar illustratsiyasi",
+    courses: {
+      eyebrow: "Kurslar",
+      title: "Yo'nalishlarimiz",
+      description: "O'quvchi yoshiga, qiziqishiga va tayyorgarlik darajasiga mos kursni tanlash mumkin.",
+      price: "1 090 000 so'm / oy",
+      priceNote: "12 ta dars ichida",
+      register: "Yozilish",
       items: [
         {
-          title: "Mars Explorer Game",
-          track: "Game Dev",
-          age: "9-14 yosh",
-          description: "Scratch asosida qahramon, planetalar va missiyalar bilan o'yin qurish.",
+          ...sharedCourses[0],
+          title: "Front-End",
+          description: "HTML, CSS, JavaScript va React asoslari.",
+          level: "Boshlang'ich",
+          age: "10-17 yosh",
         },
         {
-          title: "Parent Progress Dashboard",
-          track: "Front-End",
-          age: "12-17 yosh",
-          description: "Grafik, kartochka va progress indikatorlari bilan zamonaviy web interfeys yaratish.",
-        },
-        {
-          title: "Branch Booking API",
-          track: "Back-End",
+          ...sharedCourses[1],
+          title: "Back-End",
+          description: "Node.js, API, ma'lumotlar bazasi va server mantig'i.",
+          level: "O'rta daraja",
           age: "13-17 yosh",
-          description: "Forma, branch tanlash va lead oqimi uchun kichik servis logikasini yig'ish.",
+        },
+        {
+          ...sharedCourses[2],
+          title: "Game Dev",
+          description: "Scratch, Python va o'yin logikasiga kirish.",
+          level: "Boshlang'ich",
+          age: "9-14 yosh",
+        },
+        {
+          ...sharedCourses[3],
+          title: "Mobile Dev",
+          description: "Mobil ilovalar tuzilmasi va real loyiha asoslari.",
+          level: "O'rta daraja",
+          age: "13-17 yosh",
         },
       ],
-      cta: "Portfel yo'lini boshlash",
-    },
-    campus: {
-      eyebrow: "Campus navigator",
-      title: "Filiallar, muhit va 3D tour g'oyasi bitta interaktiv blokda",
-      description:
-        "Toshkent bo'ylab filiallar joylashuvi, zamonaviy xonalar va kelajakda kengaytiriladigan 3D tour sektsiyasi landing'dagi ishonchni sezilarli oshiradi.",
-      tourBadge: "Yangi imkoniyat",
-      tourTitle: "Interactive campus preview",
-      tourDescription:
-        "Filiallarni xarita kabi ko'rsatish, classroom visual'lari va branch CTA'lari ota-onaga tez qaror qabul qilishga yordam beradi.",
-      illustrationAlt: "Mars uslubidagi campus navigator illustratsiyasi",
-      stats: [
-        { value: "7 ta", label: "faol filial" },
-        { value: "360°", label: "virtual tour uchun tayyor konsept" },
-        { value: "1 kun", label: "tezkor qayta aloqa" },
-      ],
-      highlights: [
-        "Tinchlikdan Minor'ga qadar qulay filiallar tanlovi",
-        "Yorug' va xavfsiz o'quv xonalari",
-        "Har bir filial uchun alohida CTA va address bloklari",
-      ],
-      register: "Filial bo'yicha yozilish",
-      branches: [
-        {
-          ...sharedBranches[0],
-          id: "01",
-          name: "Tinchlik filiali",
-          address: "Beruniy ko'chasi 35A, Tinchlik metro bekati, Bursa restorani yonida.",
-        },
-        {
-          ...sharedBranches[1],
-          id: "02",
-          name: "Yunusobod filiali",
-          address: "Yunusobod tumani, Yangishahar 10, Mega Planet yaqinida.",
-        },
-        {
-          ...sharedBranches[2],
-          id: "03",
-          name: "Chilonzor filiali",
-          address: "Chilonzor tumani, 8-kvartal, 2-uy, Rayxon milliy taomlari yaqinida.",
-        },
-        {
-          ...sharedBranches[3],
-          id: "04",
-          name: "Mirzo-Ulug'bek filiali",
-          address: "Buyuk Ipak yo'li, 152/1, Soul cafe, 4-etaj.",
-        },
-        {
-          ...sharedBranches[4],
-          id: "05",
-          name: "Sergeli filiali",
-          address: "Sug'diyona mahallasi, Besh Qozon ro'parasida.",
-        },
-        {
-          ...sharedBranches[5],
-          id: "06",
-          name: "Mirobod filiali",
-          address: "Taras Shevchenko ko'chasi 24/1, Oybek metro bekati yaqinida.",
-        },
-        {
-          ...sharedBranches[6],
-          id: "07",
-          name: "Minor filiali",
-          address: "Yunusobod tumani, Kiyev massivi 3A, Minor masjidi yaqinida.",
-        },
+      includedTitle: "Narxga nimalar kiradi?",
+      includedItems: [
+        "12 ta dars",
+        "Onlayn platforma",
+        "Bepul Wi-Fi",
+        "Yordamchi o'qituvchi",
+        "Yakshanba tadbirlari",
+        "Dars vaqtida noutbuk",
       ],
     },
     team: {
       eyebrow: "Jamoa",
-      title: "Founders va mentorlar: flagship tajribani yaratadigan asosiy odamlar",
-      description:
-        "Brendga ishonch kuchayishi uchun landing sahifada asoschilar va amaldagi ustozlar blokini saqlab, uni premium ko'rinishga olib chiqdik.",
+      title: "Asosiy founderlar",
+      description: "Ta'lim sohasidagi tajribali tadbirkorlar va amaldagi developerlar bilan ishlaymiz.",
       founders: [
         { ...sharedFounders[0], role: "Asoschi va CEO" },
         { ...sharedFounders[1], role: "Asoschi va COO" },
         { ...sharedFounders[2], role: "Asoschi va CTO" },
       ],
-      teachersEyebrow: "Mentorlar",
-      teachersTitle: "Darslarni professional mentorlar va amaliy developerlar olib boradi",
+      teachersEyebrow: "Ustozlar",
+      teacherTitles: {
+        uz: "Darslarni professional ustozlar o'tadi",
+        ru: "Уроки проводят профессиональные преподаватели",
+        en: "Lessons are taught by professional instructors",
+      },
       teachers: [
         { ...sharedTeachers[0], role: "Front-End developer" },
         { ...sharedTeachers[1], role: "Front-End developer" },
@@ -729,87 +554,146 @@ const translations: Record<Lang, SiteContent> = {
       ],
     },
     testimonials: {
-      eyebrow: "Ishonch va fikrlar",
-      title: "Ota-onalar nimani qadrlaydi?",
-      description:
-        "Kuchli CTA oldidan ijtimoiy ishonch bloklarini ko'paytirish va natijalarni raqamlar bilan ko'rsatish konversiyaga ijobiy ta'sir qiladi.",
-      roleLabel: "Mars IT ota-onasi",
-      stats: [
-        { value: "95%", label: "qayta tavsiya ko'rsatkichi" },
-        { value: "24/7", label: "Telegram orqali aloqada bo'lish" },
-        { value: "Oyma-oy", label: "progress hisobotlari" },
-      ],
+      eyebrow: "Fikrlar",
+      title: "Ota-onalar nima deydi?",
+      description: "Natija faqat kurs dasturida emas, balki o'quvchi qiziqishi va intizomida ham seziladi.",
+      roleLabel: "Mars IT School ota-onasi",
       items: [
         {
           name: "Munisa Fayzullayeva",
-          quote: "Farzandim nafaqat darsga qatnayapti, balki endi uyda ham o'zi mustaqil narsa yaratishga harakat qilmoqda.",
-          result: "Qiziqish amaliy natijaga aylangan",
+          quote: "Kelajakda farzandim qaysi kasbni tanlamasin, IT'ni bilishi kerak deb o'ylayman.",
         },
         {
           name: "Nazir Rixsiboev",
-          quote: "Nabiramning o'ziga bo'lgan ishonchi oshdi, endi u kompyuter oldida faqat o'ynamaydi, nimadir yasaydi.",
-          result: "Motivatsiya va tartib sezilarli oshgan",
+          quote: "Bu davrda nabiramning qiziqishi oshdi va ko'proq bilim olishni boshladi.",
+        },
+        {
+          name: "Baxrom Abduqayumov",
+          quote: "Bu yerda bolalarga alohida e'tibor beriladi, shuning uchun farzandlarimni ishonib topshirdim.",
         },
         {
           name: "Dilafruz Maksumova",
-          quote: "Ota-ona sifatida menga eng yoqqani, natijani ko'rib turish va ustoz bilan tez bog'lana olish imkoniyati bo'ldi.",
-          result: "Parent dashboard va aloqa ishonch bergan",
+          quote: "Farzandim olayotgan bilimlaridan mamnunman, o'qituvchilar ham juda yaxshi.",
+        },
+        {
+          name: "Saodat Umarova",
+          quote: "Birinchi darsning o'zidayoq farzandimga bu markaz yoqib qoldi va natijasi sezildi.",
+        },
+        {
+          name: "Mohidil Soipova",
+          quote: "O'g'lim Mars ITga kelgandan keyin dasturchi bo'lishni jiddiy xohlab qoldi.",
+        },
+      ],
+    },
+    branches: {
+      eyebrow: "Filiallar",
+      title: "Sizga yaqin filialni tanlang",
+      description:
+        "Toshkent bo'ylab joylashgan filiallarimiz orqali farzandingiz uchun qulay manzilni topishingiz mumkin.",
+      register: "Filialga yozilish",
+      items: [
+        {
+          ...sharedBranches[0],
+          id: "1-filial",
+          name: "Tinchlik filiali",
+          address: 'Beruniy ko\'chasi 35A, Tinchlik metro bekati, "Bursa" restorani yonida.',
+        },
+        {
+          ...sharedBranches[1],
+          id: "2-filial",
+          name: "Yunusobod filiali",
+          address: 'Yunusobod tumani, Yangishahar 10, "Mega Planet" yaqinida.',
+        },
+        {
+          ...sharedBranches[2],
+          id: "3-filial",
+          name: "Chilonzor filiali",
+          address: 'Chilonzor tumani, 8-kvartal, 2-uy, "Rayxon" milliy taomlari yaqinida.',
+        },
+        {
+          ...sharedBranches[3],
+          id: "4-filial",
+          name: "Mirzo-Ulug'bek",
+          address: 'Buyuk Ipak yo\'li, 152/1, "Soul" cafe, 4-etaj.',
+        },
+        {
+          ...sharedBranches[4],
+          id: "5-filial",
+          name: "Sergeli filiali",
+          address: 'Sergeli tumani, Sug\'diyona mahallasi, "Besh Qozon" ro\'parasida.',
+        },
+        {
+          ...sharedBranches[5],
+          id: "6-filial",
+          name: "Mirobod filiali",
+          address: 'Taras Shevchenko ko\'chasi, 24/1, "Oybek" metro bekati yaqinida.',
+        },
+        {
+          ...sharedBranches[6],
+          id: "7-filial",
+          name: "Minor filiali",
+          address: 'Yunusobod tumani, Kiyev massivi, 3A, "Minor" masjidi yaqinida.',
         },
       ],
     },
     faq: {
       eyebrow: "Savol-javob",
-      title: "Ota-onalar ko'p beradigan savollarga aniq javoblar",
-      description: "SEO uchun muhim bo'lgan matnli kontent va real savollarga qisqa, tushunarli javoblar.",
+      title: "Ko'p so'raladigan savollar",
+      description: "Eng ko'p beriladigan savollarga qisqa va tushunarli javoblar.",
       items: [
         {
-          question: "Mars IT kurslari oyiga qancha turadi?",
+          question: "O'qish narxi qancha?",
           answer:
-            "Standart paket oyiga 1 090 000 so'm bo'lib, u 12 ta dars, platforma, coworking zona, mentor yordami va dars vaqtida noutbukdan foydalanishni o'z ichiga oladi.",
+            "Kurs narxi oyiga 1 090 000 so'm. Narx ichiga 12 ta dars, onlayn platforma, coworking zona, yordamchi o'qituvchi va dars payti noutbuk kiradi.",
         },
         {
-          question: "Farzandimda shaxsiy noutbuk bo'lmasa bo'ladimi?",
-          answer: "Ha. Dars vaqtida foydalanish uchun markaz tomonidan noutbuk ajratiladi.",
-        },
-        {
-          question: "Ota-ona farzand progressini qanday kuzatadi?",
+          question: "Darslar uchun nimalar kerak bo'ladi?",
           answer:
-            "Space platformasi va oylik hisobotlar orqali uy vazifasi, attendance, qiziqish va o'sish ko'rsatkichlari ko'rinadi.",
+            "O'quvchiga noutbuk kerak bo'ladi, lekin markaz tomonidan ham taqdim etilishi mumkin. Birinchi darsda barcha kerakli dasturlar o'rnatib beriladi.",
         },
         {
-          question: "Qaysi filialni tanlashim mumkin?",
-          answer: "Tinchlik, Yunusobod, Chilonzor, Mirzo-Ulug'bek, Sergeli, Mirobod va Minor filiallari mavjud.",
+          question: "Farzandimning noutbuki bo'lmasa nima bo'ladi?",
+          answer: "Muammo emas, dars vaqtida foydalanish uchun markazimiz noutbuk ajratadi.",
         },
         {
-          question: "Birinchi bosqichda farzandga qaysi yo'nalish mosligini bilsa bo'ladimi?",
+          question: "Darslar yozda ham davom etadimi?",
+          answer: "Ha, Mars IT Schoolda darslar yil davomida to'xtamasdan olib boriladi.",
+        },
+        {
+          question: "Bola qiziqishini yo'qotib qo'ymaydimi?",
           answer:
-            "Ha. Bepul diagnostika va suhbat orqali bolaning qiziqishi hamda yoshiga mos dastur tavsiya qilinadi.",
+            "Yo'q, chunki biz darslarni amaliy topshiriqlar, o'yin elementlari va tez natija beradigan mashg'ulotlar bilan olib boramiz.",
+        },
+        {
+          question: "Kurs yakunida sertifikat beriladimi?",
+          answer: "Ha, kursni muvaffaqiyatli tugatgan o'quvchilarga sertifikat beriladi.",
         },
       ],
     },
     cta: {
-      eyebrow: "Bepul diagnostika",
-      title: "Farzandingiz uchun mos IT yo'nalishni birgalikda tanlaymiz",
+      eyebrow: "Bepul test",
+      title: "Farzandingizni IT dunyosiga olib kiring",
       description:
-        "Forma qisqa, mobilga mos va konversiya uchun silliq ishlaydi. Ma'lumotlaringiz yuborilgach, Mars IT jamoasi tez orada siz bilan bog'lanadi.",
+        "Proforientatsion test uchun ma'lumot qoldiring. Mutaxassislarimiz siz bilan bog'lanib, bolangiz uchun eng mos yo'nalishni tavsiya qiladi.",
       benefits: [
-        "Farzandga mos trek va filial bo'yicha tavsiya",
-        "Ota-ona uchun nazorat tizimi haqida qisqa tushuntirish",
-        "Bepul dars yoki test uchun tezkor ro'yxatdan o'tish",
+        "Boshlang'ichdan amaliy yo'nalishgacha to'liq yo'l xaritasi.",
+        "Ota-ona uchun aniq va muntazam nazorat tizimi.",
+        "Har oy tushunarli hisobot va shaxsiy tavsiyalar.",
       ],
-      formEyebrow: "Lead forma",
-      formTitle: "Aloqa ma'lumotlaringizni qoldiring",
-      formDescription: "Ism va telefon raqami kifoya. Qolgan ma'lumotlar avtomatik to'ldiriladi.",
+      formEyebrow: "Ro'yxatdan o'tish",
+      formTitle: "Tafsilotlaringizni qoldiring",
+      formDescription:
+        "Forma mobil ekranda ham qulay ishlashi uchun soddalashtirildi va to'liq kenglikda joylashtirildi.",
       nameLabel: "Ismingiz",
       namePlaceholder: "Ismingiz",
       phoneLabel: "Telefon raqamingiz",
       phonePlaceholder: "+998 90 123 45 67",
-      submit: "Yuborish",
+      submit: "Yozilish",
       submitting: "Yuborilmoqda...",
       extraContact: "Qo'shimcha aloqa",
-      telegramAsk: "Telegram orqali savol berish",
+      telegramAsk: "Telegram orqali savol bering",
       success: "So'rovingiz yuborildi. Tez orada siz bilan bog'lanamiz.",
-      error: "Xatolik yuz berdi. Iltimos, yana urinib ko'ring.",
+      error: "Xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
       validation: {
         name: "Ismingizni kiriting.",
         phoneMissing: "Telefon raqamingizni kiriting.",
@@ -818,439 +702,365 @@ const translations: Record<Lang, SiteContent> = {
     },
     footer: {
       description:
-        "Toshkentdagi bolalar uchun marscha kayfiyatdagi zamonaviy IT maktab. Kuchli vizual, aniq kontent va ota-onaga qulay tizim bir sahifada birlashgan.",
-      linksTitle: "Bo'limlar",
+        "9 yoshdan 17 yoshgacha bo'lgan o'quvchilar uchun interaktiv, amaliy va natijaga yo'naltirilgan IT ta'lim muhiti.",
+      linksTitle: "Havolalar",
       contactTitle: "Aloqa",
-      trustTitle: "Ishonch omillari",
+      trustTitle: "Ishonch",
       location: "Toshkent, O'zbekiston",
       trustItems: [
-        "Bepul test, sinov darsi va tezkor maslahat mavjud.",
-        "Filiallar, platforma va mentorlar bir ekotizimda ishlaydi.",
-        "Ota-onalar uchun muntazam hisobot va aloqa kanali ochiq.",
+        "Sinov darsi va proforientatsion test mavjud.",
+        "Ota-onalar uchun nazorat va hisobot tizimi bor.",
+        "Telegram orqali tezkor savol-javob qilish mumkin.",
       ],
       copyright: "Barcha huquqlar himoyalangan.",
-      quickCta: "Hoziroq yozilish",
-      courseLine: "Bolalar uchun zamonaviy dasturlash kurslari",
+      quickCta: "Hoziroq yozilish"
     },
   },
   ru: {
     seo: {
-      title: "Mars IT School | Современная IT-школа для детей в Ташкенте",
+      title: "Mars IT School | Курсы программирования для детей в Ташкенте",
       description:
-        "Современные курсы программирования для детей 9-17 лет. Филиалы по Ташкенту, контроль для родителей, реальные проекты и бесплатная диагностика.",
+        "Современные IT-курсы для детей от 9 до 17 лет. 7 филиалов по Ташкенту и бесплатный профориентационный тест.",
       keywords: [
+        "Mars IT",
         "Mars IT School",
-        "IT школа для детей Ташкент",
         "курсы программирования для детей",
-        "game dev для подростков",
-        "frontend и backend курсы",
-        "контроль для родителей",
+        "IT для детей",
+        "Ташкент",
+        "coding for kids",
       ],
       locale: "ru_RU",
     },
     navbar: {
       brand: "Mars IT School",
-      register: "Записаться на пробное занятие",
+      register: "Записаться",
       menuOpen: "Открыть меню",
       menuClose: "Закрыть меню",
       languages: "Язык",
-      theme: "Тема",
-      lightMode: "Светлая",
-      darkMode: "Mars mode",
     },
     navItems: [
-      { href: "#about", label: "Почему Mars" },
+      { href: "#about", label: "О нас" },
       { href: "#courses", label: "Курсы" },
-      { href: "#roadmap", label: "Маршрут" },
+      { href: "#team", label: "Команда" },
       { href: "#branches", label: "Филиалы" },
       { href: "#faq", label: "Вопросы" },
     ],
     hero: {
-      badge: "IT-школа в атмосфере Марса для детей 9-17 лет",
-      title: "Запустите первую технологическую миссию ребенка",
-      accent: "вместе с Mars IT",
+      ageBadge: "От 9 до 17 лет",
+      titleLines: ["Подготовьте ребенка", "к IT-профессии", "уже сегодня"],
       description:
-        "Mars IT School помогает пройти путь от интереса к реальному навыку: практические проекты, прозрачный контроль для родителей, помощь менторов и удобные филиалы по Ташкенту в одной экосистеме.",
-      primaryCta: "Записаться на бесплатную диагностику",
-      secondaryCta: "Проконсультироваться по телефону",
-      trustItems: [
-        "Понятные отчеты о прогрессе для родителей",
-        "Современные занятия с ноутбуками и платформой",
-        "Яркая космическая атмосфера, которая нравится детям",
-      ],
-      metrics: [
-        { value: "1000+", label: "учеников" },
-        { value: "7", label: "филиалов в Ташкенте" },
+        "Современные курсы программирования для детей. Игровое обучение, реальные проекты, контроль для родителей и сильные преподаватели в одной экосистеме.",
+      primaryCta: "Записаться на бесплатный урок",
+      freeTest: "Профориентационный тест бесплатно",
+      cardEyebrow: "Почему мы",
+      cardTitle: "1000+ учеников и 7 филиалов",
+      cardDescription: "Родители выбирают нас за качество обучения, систему контроля и сильную команду.",
+      stats: [
         { value: "4+ года", label: "опыта" },
-        { value: "95%", label: "родительских рекомендаций" },
+        { value: "7", label: "филиалов" },
+        { value: "1000+", label: "учеников" },
+        { value: "95%", label: "довольных родителей" },
       ],
-      orbitLabel: "Что усиливает новый лендинг",
-      orbitItems: ["AI-иллюстрации", "Campus navigator", "Parent trust UX"],
-      imageAlt: "Иллюстрация в марсианском стиле с узбекской семьей и учениками",
+      imageAlt: "Главное изображение Mars IT School",
     },
     about: {
-      showcaseLabel: "Экосистема Mars",
+      showcaseLabel: "Для кого",
       showcaseItems: [
         {
           ...sharedShowcase[0],
           alt: "Практическое занятие в Mars IT",
-          title: "Уроки на основе реальных проектов",
+          title: "Практические проектные занятия",
         },
         {
           ...sharedShowcase[1],
-          alt: "Командная учебная атмосфера в Mars IT",
-          title: "Дружелюбная и управляемая среда",
+          alt: "Командная атмосфера на уроках Mars IT",
+          title: "Командные и интересные уроки",
         },
       ],
-      eyebrow: "Почему Mars?",
-      title: "Среда, которой доверяют родители и куда дети ходят с интересом",
+      eyebrow: "Для кого?",
+      title: "Кому подходит обучение в Mars IT?",
       description:
-        "В Mars IT обучение не заканчивается написанием кода. Ребенок сохраняет интерес, связь с преподавателем не теряется, а родители каждый месяц видят результат в понятных цифрах.",
+        "Программа рассчитана на детей от 9 до 17 лет. Особенно подойдет тем, кто интересуется компьютерами, вдохновляется играми и хочет заранее найти профессию будущего.",
       bullets: [
-        "Каждому ученику подбирается понятный маршрут с учетом возраста и интересов.",
-        "Практические задания помогают удерживать внимание и быстрее видеть результат.",
-        "Через платформу Space родители следят за домашними заданиями, посещаемостью и прогрессом.",
+        "Практические уроки, превращающие интерес в реальные навыки.",
+        "Направления для начинающих и для среднего уровня.",
+        "Возрастная методика и регулярный контроль прогресса.",
       ],
-      facts: [
-        { value: "12", label: "уроков в месяц" },
-        { value: "2 наставника", label: "основной и ассистент" },
-        { value: "1 платформа", label: "для ребенка и родителя" },
-      ],
-      cta: "Подобрать направление для ребенка",
+      cta: "Записаться на пробный урок",
     },
     features: {
       eyebrow: "Преимущества",
-      title: "Факторы доверия, которые реально влияют на конверсию",
+      title: "Почему именно Mars IT?",
       description:
-        "На новом лендинге мы показываем не только красивый интерфейс, но и понятные для родителей аргументы, которые помогают быстрее принять решение.",
+        "Сильная сторона курса не только в уроках, но и в полноценной образовательной среде, которая приводит к результату.",
       items: [
         {
           icon: "gamepad",
-          title: "Gamified learning",
-          description: "Сложные темы превращаются в понятные миссии, задания и мини-игры.",
+          title: "Обучение через игру",
+          description: "Мы превращаем программирование в интересный и понятный практический процесс для детей.",
         },
         {
           icon: "users",
-          title: "Сильные менторы",
-          description: "Занятия ведут действующие разработчики и методисты с системным подходом.",
+          title: "Опытные преподаватели",
+          description: "Занятия ведут действующие специалисты с опытом не менее 5 лет.",
         },
         {
           icon: "laptop",
-          title: "Готовая учебная среда",
-          description: "Ноутбуки, интернет, материалы и цифровая платформа уже подготовлены.",
+          title: "Ноутбук предоставляется",
+          description: "Даже если у ученика нет личного ноутбука, можно сразу начать обучение.",
         },
         {
           icon: "dashboard",
           title: "Контроль для родителей",
-          description: "После занятий родители видят посещаемость, задания и общую динамику.",
+          description: "Домашние задания, коины и посещаемость ребенка видны в одном месте.",
         },
         {
           icon: "check",
-          title: "Ориентация на результат",
-          description: "Каждый модуль заканчивается проектом, рекомендацией и понятным следующим шагом.",
+          title: "Сертификат",
+          description: "После успешного окончания курса ученики получают официальный сертификат.",
         },
         {
           icon: "calendar",
-          title: "Ритм круглый год",
-          description: "Даже в каникулярный период обучение не распадается и поддерживает интерес ребенка.",
-        },
-      ],
-    },
-    courses: {
-      eyebrow: "Курсы",
-      title: "Подберите марсианское направление под интерес ребенка",
-      description:
-        "Есть треки как для тех, кто только знакомится с IT, так и для подростков, которые уже хотят выбрать будущую профессию.",
-      price: "1 090 000 сум / месяц",
-      priceNote: "12 уроков и платформа включены",
-      register: "Записаться на курс",
-      items: [
-        {
-          ...sharedCourseStyle[0],
-          title: "Front-End",
-          description: "HTML, CSS, JavaScript и React: от идеи до современного интерфейса.",
-          level: "Начальный",
-          age: "10-17 лет",
-        },
-        {
-          ...sharedCourseStyle[1],
-          title: "Back-End",
-          description: "Node.js, API, базы данных и серверная логика как фундамент для будущих разработчиков.",
-          level: "Средний",
-          age: "13-17 лет",
-        },
-        {
-          ...sharedCourseStyle[2],
-          title: "Game Dev",
-          description: "Scratch, Python и игровая логика как первый шаг в программирование.",
-          level: "Начальный",
-          age: "9-14 лет",
-        },
-        {
-          ...sharedCourseStyle[3],
-          title: "Mobile Dev",
-          description: "Структура мобильных приложений, UX-мышление и работа с прототипами.",
-          level: "Средний",
-          age: "13-17 лет",
-        },
-      ],
-      includedTitle: "Что входит в стоимость",
-      includedItems: [
-        "12 уроков и практические занятия",
-        "Платформа Space и контроль для родителей",
-        "Ноутбук и coworking-зона",
-        "Ассистент-ментор и ежемесячный отчет",
-        "События по выходным и мини-ивенты",
-        "Сертификат и рекомендация по следующему этапу",
-      ],
-    },
-    roadmap: {
-      eyebrow: "Маршрут ученика",
-      title: "Понятный student journey: от интереса к профессии",
-      description:
-        "Мы показываем родителям, как ребенок проходит путь шаг за шагом: это делает лендинг не только красивым, но и очень убедительным.",
-      steps: [
-        {
-          stage: "01",
-          title: "Диагностика и выбор интереса",
-          description: "Бесплатный тест и короткое интервью помогают подобрать правильный трек.",
-        },
-        {
-          stage: "02",
-          title: "База и учебная дисциплина",
-          description: "В первые недели формируются фундамент, ритм обучения и привычка к практике.",
-        },
-        {
-          stage: "03",
-          title: "Портфель мини-проектов",
-          description: "Ребенок создает заметные результаты, которые можно показать семье и использовать как мотивацию.",
-        },
-        {
-          stage: "04",
-          title: "Выход на следующий трек",
-          description: "После курса ученик получает персональную рекомендацию по дальнейшему развитию.",
+          title: "Занятия круглый год",
+          description: "Обучение продолжается и летом, и зимой, без потери темпа.",
         },
       ],
     },
     platform: {
-      eyebrow: "Платформа и контроль",
-      title: "4 инструмента, которые объединяют ученика и родителей",
+      eyebrow: "Технологии",
+      title: "4 сильных инструмента контроля",
       description:
-        "Экосистема Mars IT удерживает прогресс и вне уроков: домашние задания, отчеты, поддержка ментора и индивидуальный план работают в связке.",
-      helper: "Единая система, где удобно видеть прогресс, задавать вопросы и двигаться дальше",
+        "Инструменты для ученика и родителей делают качество обучения более стабильным и прозрачным.",
+      helper: "Понятная система контроля для ученика и родителей",
       items: [
         {
           ...sharedPlatformItems[0],
-          title: "Space платформа",
-          description: "Домашние задания, coins, материалы и показатели успеваемости в одном кабинете.",
-          badge: "Student + Parent UI",
+          title: "Онлайн-платформа",
+          description:
+            "На платформе Space собраны домашние задания, коины, материалы уроков и показатели успеваемости.",
+          badge: "Платформа Space",
         },
         {
           ...sharedPlatformItems[1],
           title: "Второй преподаватель",
-          description: "Дополнительный наставник помогает с пропущенными уроками, домашкой и сложными темами.",
-          badge: "Поддержка",
+          description:
+            "Дополнительный ментор помогает с домашними заданиями, непонятыми темами и пропущенными уроками.",
+          badge: "Постоянная поддержка",
         },
         {
           ...sharedPlatformItems[2],
-          title: "Личный план развития",
-          description: "Каждый месяц фиксируется, куда движется ученик и что нужно усилить в ближайшем цикле.",
+          title: "Индивидуальный план",
+          description:
+            "Каждый месяц формируется персональный план развития ученика на основе его результатов.",
           badge: "Обновляется ежемесячно",
         },
         {
           ...sharedPlatformItems[3],
           title: "Ежемесячный отчет",
-          description: "Родители получают удобный отчет о росте, интересе и дисциплине ребенка.",
-          badge: "Блок доверия",
+          description:
+            "Родители получают понятный отчет о росте ребенка, его сильных сторонах и точках развития.",
+          badge: "Для родителей",
         },
       ],
     },
-    projects: {
-      eyebrow: "Student portfolio",
-      title: "Каждое направление приводит к заметному проекту",
-      description:
-        "Показывать не только курсы, но и результат в виде проектов значит говорить с родителями на языке пользы и будущего портфолио.",
-      illustrationAlt: "Иллюстрация с учениками, работающими над проектами в лаборатории Mars",
+    courses: {
+      eyebrow: "Курсы",
+      title: "Наши направления",
+      description: "Можно подобрать курс под возраст, интересы и уровень подготовки ученика.",
+      price: "1 090 000 сум / месяц",
+      priceNote: "включает 12 занятий",
+      register: "Записаться",
       items: [
         {
-          title: "Mars Explorer Game",
-          track: "Game Dev",
-          age: "9-14 лет",
-          description: "Своя игра на Scratch с персонажами, миссиями и планетами.",
+          ...sharedCourses[0],
+          title: "Front-End",
+          description: "Основы HTML, CSS, JavaScript и React.",
+          level: "Начальный",
+          age: "10-17 лет",
         },
         {
-          title: "Parent Progress Dashboard",
-          track: "Front-End",
-          age: "12-17 лет",
-          description: "Современный веб-интерфейс с графиками, карточками и системой прогресса.",
-        },
-        {
-          title: "Branch Booking API",
-          track: "Back-End",
+          ...sharedCourses[1],
+          title: "Back-End",
+          description: "Node.js, API, базы данных и серверная логика.",
+          level: "Средний",
           age: "13-17 лет",
-          description: "Мини-сервис для форм, выбора филиала и работы с заявками.",
+        },
+        {
+          ...sharedCourses[2],
+          title: "Game Dev",
+          description: "Введение в Scratch, Python и игровую логику.",
+          level: "Начальный",
+          age: "9-14 лет",
+        },
+        {
+          ...sharedCourses[3],
+          title: "Mobile Dev",
+          description: "Структура мобильных приложений и основы реальных проектов.",
+          level: "Средний",
+          age: "13-17 лет",
         },
       ],
-      cta: "Начать путь к портфолио",
-    },
-    campus: {
-      eyebrow: "Campus navigator",
-      title: "Филиалы, атмосфера и идея 3D-тура в одном интерактивном блоке",
-      description:
-        "Новый блок помогает родителям быстрее выбрать удобный филиал, увидеть среду и почувствовать уверенность еще до звонка.",
-      tourBadge: "Новая возможность",
-      tourTitle: "Interactive campus preview",
-      tourDescription:
-        "Карточки филиалов, визуальная карта и концепт будущего 3D-тура усиливают восприятие бренда как современного флагмана.",
-      illustrationAlt: "Иллюстрация campus navigator в марсианском стиле",
-      stats: [
-        { value: "7", label: "активных филиалов" },
-        { value: "360°", label: "готовая идея для виртуального тура" },
-        { value: "1 день", label: "средняя скорость обратной связи" },
-      ],
-      highlights: [
-        "Удобный выбор филиала от Тинчлик до Minor",
-        "Светлые и безопасные учебные пространства",
-        "Отдельный CTA и адрес для каждого филиала",
-      ],
-      register: "Записаться в филиал",
-      branches: [
-        {
-          ...sharedBranches[0],
-          id: "01",
-          name: "Тинчлик",
-          address: "Улица Беруний 35A, возле метро Тинчлик, рядом с рестораном Bursa.",
-        },
-        {
-          ...sharedBranches[1],
-          id: "02",
-          name: "Юнусабад",
-          address: "Юнусабадский район, Янгишахар 10, рядом с Mega Planet.",
-        },
-        {
-          ...sharedBranches[2],
-          id: "03",
-          name: "Чиланзар",
-          address: "Чиланзар, 8 квартал, дом 2, рядом с Rayxon milliy taomlari.",
-        },
-        {
-          ...sharedBranches[3],
-          id: "04",
-          name: "Мирзо-Улугбек",
-          address: "Буюк Ипак Йули 152/1, Soul cafe, 4 этаж.",
-        },
-        {
-          ...sharedBranches[4],
-          id: "05",
-          name: "Сергели",
-          address: "Массив Сугдиёна, напротив Besh Qozon.",
-        },
-        {
-          ...sharedBranches[5],
-          id: "06",
-          name: "Мирабад",
-          address: "Улица Тараса Шевченко 24/1, рядом с метро Ойбек.",
-        },
-        {
-          ...sharedBranches[6],
-          id: "07",
-          name: "Minor",
-          address: "Юнусабадский район, Киевский массив 3A, рядом с мечетью Minor.",
-        },
+      includedTitle: "Что входит в стоимость?",
+      includedItems: [
+        "12 занятий",
+        "Онлайн-платформа",
+        "Бесплатный Wi-Fi",
+        "Помощник преподавателя",
+        "Воскресные мероприятия",
+        "Ноутбук на занятиях",
       ],
     },
     team: {
       eyebrow: "Команда",
-      title: "Фаундеры и менторы, которые создают флагманский опыт",
-      description:
-        "Чтобы усилить доверие, лендинг сохраняет сильный человеческий блок: основатели и преподаватели остаются важной частью истории бренда.",
+      title: "Основатели",
+      description: "Мы работаем с опытными предпринимателями в образовании и действующими разработчиками.",
       founders: [
         { ...sharedFounders[0], role: "Основатель и CEO" },
         { ...sharedFounders[1], role: "Основатель и COO" },
         { ...sharedFounders[2], role: "Основатель и CTO" },
       ],
-      teachersEyebrow: "Менторы",
-      teachersTitle: "Занятия ведут профессиональные наставники и действующие разработчики",
+      teachersEyebrow: "Преподаватели",
+      teacherTitles: {
+        uz: "Darslarni professional ustozlar o'tadi",
+        ru: "Уроки проводят профессиональные преподаватели",
+        en: "Lessons are taught by professional instructors",
+      },
       teachers: [
-        { ...sharedTeachers[0], role: "Front-End developer" },
-        { ...sharedTeachers[1], role: "Front-End developer" },
-        { ...sharedTeachers[2], role: "Back-End developer" },
-        { ...sharedTeachers[3], role: "Back-End developer" },
+        { ...sharedTeachers[0], role: "Front-End разработчик" },
+        { ...sharedTeachers[1], role: "Front-End разработчик" },
+        { ...sharedTeachers[2], role: "Back-End разработчик" },
+        { ...sharedTeachers[3], role: "Back-End разработчик" },
       ],
     },
     testimonials: {
-      eyebrow: "Доверие и отзывы",
-      title: "Что особенно ценят родители?",
-      description:
-        "Перед финальным CTA важно показать и эмоцию, и рациональную причину доверия: именно поэтому мы усиливаем блок отзывов цифрами и результатами.",
-      roleLabel: "Родитель Mars IT",
-      stats: [
-        { value: "95%", label: "готовы рекомендовать" },
-        { value: "24/7", label: "связь через Telegram" },
-        { value: "Ежемесячно", label: "отчеты о прогрессе" },
-      ],
+      eyebrow: "Отзывы",
+      title: "Что говорят родители?",
+      description: "Результат заметен не только в программе курса, но и в интересе и дисциплине ребенка.",
+      roleLabel: "Родитель ученика Mars IT School",
       items: [
         {
           name: "Munisa Fayzullayeva",
-          quote: "Ребенок не просто ходит на занятия, а уже сам старается что-то создавать дома и рассказывает о своих идеях.",
-          result: "Интерес превратился в заметный результат",
+          quote: "Какую бы профессию мой ребенок ни выбрал в будущем, я считаю, что IT он должен знать обязательно.",
         },
         {
           name: "Nazir Rixsiboev",
-          quote: "У внука выросла уверенность в себе: теперь компьютер для него не только игра, но и инструмент для создания.",
-          result: "Сильно выросли мотивация и дисциплина",
+          quote: "За это время интерес моего внука заметно вырос, и он начал стремиться к новым знаниям.",
+        },
+        {
+          name: "Baxrom Abduqayumov",
+          quote: "Здесь детям уделяют особое внимание, поэтому я спокойно доверил сюда своих детей.",
         },
         {
           name: "Dilafruz Maksumova",
-          quote: "Для меня как для родителя важнее всего была прозрачность: я вижу прогресс и могу быстро связаться с преподавателем.",
-          result: "Платформа и обратная связь дали уверенность",
+          quote: "Я довольна тем, какие знания получает мой ребенок, и преподаватели здесь действительно сильные.",
+        },
+        {
+          name: "Saodat Umarova",
+          quote: "Уже после первого занятия центр понравился моему ребенку, и результат стал заметен довольно быстро.",
+        },
+        {
+          name: "Mohidil Soipova",
+          quote: "После прихода в Mars IT мой сын всерьез захотел стать программистом.",
+        },
+      ],
+    },
+    branches: {
+      eyebrow: "Филиалы",
+      title: "Выберите ближайший филиал",
+      description: "Наши филиалы по всему Ташкенту помогут выбрать удобную локацию для вашего ребенка.",
+      register: "Записаться в филиал",
+      items: [
+        {
+          ...sharedBranches[0],
+          id: "1 филиал",
+          name: "Тинчлик",
+          address: 'Улица Беруний 35A, у метро "Тинчлик", рядом с рестораном "Bursa".',
+        },
+        {
+          ...sharedBranches[1],
+          id: "2 филиал",
+          name: "Юнусабад",
+          address: 'Юнусабадский район, Янгишахар 10, рядом с "Mega Planet".',
+        },
+        {
+          ...sharedBranches[2],
+          id: "3 филиал",
+          name: "Чиланзар",
+          address: 'Чиланзар, 8 квартал, дом 2, рядом с кафе национальной кухни "Rayxon".',
+        },
+        {
+          ...sharedBranches[3],
+          id: "4 филиал",
+          name: "Мирзо-Улугбек",
+          address: 'Буюк Ипак Йули, 152/1, кафе "Soul", 4 этаж.',
+        },
+        {
+          ...sharedBranches[4],
+          id: "5 филиал",
+          name: "Сергели",
+          address: 'Сергели, махалля Сугдиёна, напротив "Besh Qozon".',
+        },
+        {
+          ...sharedBranches[5],
+          id: "6 филиал",
+          name: "Мирабад",
+          address: 'Улица Тараса Шевченко, 24/1, рядом со станцией метро "Oybek".',
+        },
+        {
+          ...sharedBranches[6],
+          id: "7 филиал",
+          name: "Минор",
+          address: 'Юнусабадский район, массив Киев, 3A, рядом с мечетью "Minor".',
         },
       ],
     },
     faq: {
-      eyebrow: "FAQ",
-      title: "Короткие ответы на частые вопросы родителей",
-      description: "Текстовый SEO-контент, который помогает и поисковикам, и родителям быстро найти нужную информацию.",
+      eyebrow: "Вопросы и ответы",
+      title: "Часто задаваемые вопросы",
+      description: "Короткие и понятные ответы на самые популярные вопросы.",
       items: [
         {
-          question: "Сколько стоят курсы в Mars IT?",
+          question: "Сколько стоит обучение?",
           answer:
-            "Базовый пакет стоит 1 090 000 сум в месяц. В него входят 12 занятий, платформа, coworking-зона, поддержка наставника и ноутбук на время уроков.",
+            "Стоимость курса составляет 1 090 000 сум в месяц. В цену входят 12 занятий, онлайн-платформа, coworking-зона, помощник преподавателя и ноутбук на время урока.",
         },
         {
-          question: "Что делать, если у ребенка нет личного ноутбука?",
-          answer: "Это не проблема: на время занятий центр предоставляет ноутбук.",
+          question: "Что нужно для занятий?",
+          answer:
+            "Ученику нужен ноутбук, но при необходимости его предоставляет центр. На первом занятии мы поможем установить все нужные программы.",
         },
         {
-          question: "Как родители следят за прогрессом ребенка?",
-          answer:
-            "Через платформу Space и ежемесячные отчеты: доступны домашние задания, посещаемость, динамика и рекомендации.",
+          question: "Что делать, если у ребенка нет ноутбука?",
+          answer: "Это не проблема: на время занятий наш центр предоставляет ноутбук.",
         },
         {
-          question: "Какие филиалы доступны в Ташкенте?",
-          answer:
-            "Сейчас работают филиалы Тинчлик, Юнусабад, Чиланзар, Мирзо-Улугбек, Сергели, Мирабад и Minor.",
+          question: "Занятия идут и летом?",
+          answer: "Да, в Mars IT School обучение продолжается круглый год без перерывов.",
         },
         {
-          question: "Можно ли заранее понять, какое направление подойдет ребенку?",
+          question: "Ребенок не потеряет интерес?",
           answer:
-            "Да. Для этого есть бесплатная диагностика и короткая консультация, после которой мы рекомендуем подходящий трек.",
+            "Нет, потому что мы строим занятия вокруг практических заданий, игровых элементов и быстрых ощутимых результатов.",
+        },
+        {
+          question: "Выдается ли сертификат после курса?",
+          answer: "Да, после успешного окончания курса ученики получают сертификат.",
         },
       ],
     },
     cta: {
-      eyebrow: "Бесплатная диагностика",
-      title: "Подберем ребенку подходящее IT-направление вместе",
+      eyebrow: "Бесплатный тест",
+      title: "Откройте ребенку путь в IT",
       description:
-        "Форма короткая, адаптирована под мобильные экраны и работает плавно. После отправки команда Mars IT свяжется с вами в ближайшее время.",
+        "Оставьте данные для профориентационного теста. Наши специалисты свяжутся с вами и подскажут наиболее подходящее направление для ребенка.",
       benefits: [
-        "Рекомендация по треку и ближайшему филиалу",
-        "Краткое объяснение системы контроля для родителей",
-        "Быстрая запись на бесплатный урок или тест",
+        "Полная дорожная карта: от базового уровня до практического направления.",
+        "Понятная и регулярная система контроля для родителей.",
+        "Ежемесячные отчеты и персональные рекомендации.",
       ],
-      formEyebrow: "Lead form",
-      formTitle: "Оставьте контактные данные",
-      formDescription: "Достаточно имени и номера телефона. Остальное подтягивается автоматически.",
+      formEyebrow: "Запись",
+      formTitle: "Оставьте свои данные",
+      formDescription: "Форма оптимизирована для мобильных экранов и удобно работает на полной ширине.",
       nameLabel: "Ваше имя",
       namePlaceholder: "Ваше имя",
       phoneLabel: "Ваш номер телефона",
@@ -1259,369 +1069,238 @@ const translations: Record<Lang, SiteContent> = {
       submitting: "Отправляем...",
       extraContact: "Дополнительная связь",
       telegramAsk: "Задать вопрос в Telegram",
-      success: "Заявка отправлена. Мы скоро свяжемся с вами.",
-      error: "Что-то пошло не так. Пожалуйста, попробуйте еще раз.",
+      success: "Заявка отправлена. Мы свяжемся с вами в ближайшее время.",
+      error: "Произошла ошибка. Пожалуйста, попробуйте еще раз.",
       validation: {
         name: "Введите ваше имя.",
         phoneMissing: "Введите номер телефона.",
-        phoneInvalid: "Введите телефон в корректном формате.",
+        phoneInvalid: "Введите номер телефона в корректном формате.",
       },
     },
     footer: {
       description:
-        "Современная IT-школа в Ташкенте с марсианской атмосферой, сильным визуалом, понятным контентом и удобной системой для родителей.",
-      linksTitle: "Разделы",
+        "Интерактивная, практическая и ориентированная на результат IT-среда для учеников от 9 до 17 лет.",
+      linksTitle: "Ссылки",
       contactTitle: "Контакты",
-      trustTitle: "Причины доверять",
+      trustTitle: "Надежность",
       location: "Ташкент, Узбекистан",
       trustItems: [
-        "Есть бесплатный тест, пробное занятие и быстрая консультация.",
-        "Филиалы, платформа и наставники работают как единая экосистема.",
-        "Для родителей открыт отдельный канал связи и регулярные отчеты.",
+        "Есть пробный урок и профориентационный тест.",
+        "Для родителей доступна система контроля и отчетов.",
+        "Можно быстро получить ответ через Telegram.",
       ],
       copyright: "Все права защищены.",
       quickCta: "Записаться сейчас",
-      courseLine: "Современные курсы программирования для детей",
     },
   },
   en: {
     seo: {
-      title: "Mars IT School | A modern IT school for kids in Tashkent",
+      title: "Mars IT School | Coding Courses for Kids in Tashkent",
       description:
-        "Modern coding courses for children aged 9 to 17 in Tashkent. Branches across the city, parent progress control, real projects, and a free diagnostics session.",
+        "Modern IT courses for children aged 9 to 17. 7 branches across Tashkent and a free career-orientation test.",
       keywords: [
+        "Mars IT",
         "Mars IT School",
-        "coding school for kids in Tashkent",
-        "IT classes for children",
-        "game development for teens",
-        "frontend and backend courses",
-        "parent progress tracking",
+        "coding courses for kids",
+        "IT for children",
+        "Tashkent",
+        "kids programming school",
       ],
       locale: "en_US",
     },
     navbar: {
       brand: "Mars IT School",
-      register: "Book a trial",
+      register: "Apply now",
       menuOpen: "Open menu",
       menuClose: "Close menu",
       languages: "Language",
-      theme: "Theme",
-      lightMode: "Light",
-      darkMode: "Mars mode",
     },
     navItems: [
-      { href: "#about", label: "Why Mars" },
+      { href: "#about", label: "About" },
       { href: "#courses", label: "Courses" },
-      { href: "#roadmap", label: "Roadmap" },
+      { href: "#team", label: "Team" },
       { href: "#branches", label: "Branches" },
       { href: "#faq", label: "FAQ" },
     ],
     hero: {
-      badge: "Mars-themed IT school for ages 9-17",
-      title: "Launch your child's first technology mission",
-      accent: "with Mars IT",
+      ageBadge: "Ages 9 to 17",
+      titleLines: ["Prepare your child", "for an IT career", "from an early age"],
       description:
-        "Mars IT School turns curiosity into real skill through hands-on projects, transparent parent monitoring, mentor support, and convenient branches across Tashkent inside one ecosystem.",
-      primaryCta: "Book a free diagnostics session",
-      secondaryCta: "Talk by phone",
-      trustItems: [
-        "Parent-friendly progress reports and monthly insights",
-        "Modern classes with laptops, mentors, and a learning platform",
-        "A bright Mars atmosphere that children genuinely enjoy",
-      ],
-      metrics: [
-        { value: "1000+", label: "students" },
-        { value: "7", label: "branches in Tashkent" },
+        "Modern coding courses for kids. Game-based learning, real projects, parent monitoring, and professional teachers inside one ecosystem.",
+      primaryCta: "Book a free lesson",
+      freeTest: "Free career-orientation test",
+      cardEyebrow: "Why us",
+      cardTitle: "1000+ students and 7 branches",
+      cardDescription: "Parents choose us for teaching quality, transparent monitoring, and a strong team.",
+      stats: [
         { value: "4+ years", label: "experience" },
-        { value: "95%", label: "parent recommendation rate" },
+        { value: "7", label: "branches" },
+        { value: "1000+", label: "students" },
+        { value: "95%", label: "satisfaction" },
       ],
-      orbitLabel: "What powers the new flagship landing",
-      orbitItems: ["AI illustrations", "Campus navigator", "Parent trust UX"],
-      imageAlt: "Mars-themed illustration with Uzbek family, students, and futuristic learning atmosphere",
+      imageAlt: "Main hero visual of Mars IT School",
     },
     about: {
-      showcaseLabel: "Mars ecosystem",
+      showcaseLabel: "Who is it for",
       showcaseItems: [
         {
           ...sharedShowcase[0],
-          alt: "Hands-on class at Mars IT",
-          title: "Project-based learning sessions",
+          alt: "Hands-on lesson at Mars IT",
+          title: "Hands-on project classes",
         },
         {
           ...sharedShowcase[1],
           alt: "Collaborative classroom atmosphere at Mars IT",
-          title: "Friendly and structured learning environment",
+          title: "Collaborative and engaging lessons",
         },
       ],
-      eyebrow: "Why Mars?",
-      title: "A learning environment parents trust and children enjoy returning to",
+      eyebrow: "Who is it for?",
+      title: "Who should study at Mars IT?",
       description:
-        "At Mars IT, learning does not stop at writing code. Children keep their motivation, teacher communication stays active, and parents see clear monthly progress with numbers and guidance.",
+        "The program is designed for children aged 9 to 17. It is especially suitable for students who are curious about computers, inspired by games, and eager to discover a future profession early.",
       bullets: [
-        "Each student gets an age-appropriate route matched to interest and level.",
-        "Practical assignments keep momentum high and make progress easier to feel.",
-        "Through the Space platform, parents can track homework, attendance, and growth.",
+        "Practical classes that turn curiosity into real skills.",
+        "Tracks for beginners as well as intermediate learners.",
+        "Age-appropriate methodology with regular progress tracking.",
       ],
-      facts: [
-        { value: "12", label: "lessons per month" },
-        { value: "2 mentors", label: "main teacher and assistant" },
-        { value: "1 platform", label: "for both parent and child" },
-      ],
-      cta: "Choose the right track",
+      cta: "Join a trial lesson",
     },
     features: {
       eyebrow: "Advantages",
-      title: "Trust signals that genuinely improve conversion",
+      title: "Why Mars IT?",
       description:
-        "The upgraded landing combines a premium visual style with the exact proof points parents need before they decide to contact the school.",
+        "The strength of the program is not only the lessons themselves, but the full learning environment that drives measurable progress.",
       items: [
         {
           icon: "gamepad",
-          title: "Gamified learning",
-          description: "Complex topics become engaging missions, mini-games, and practical exercises.",
+          title: "Learning through play",
+          description: "We turn coding into an engaging and easy-to-understand practical process for children.",
         },
         {
           icon: "users",
-          title: "Strong mentors",
-          description: "Classes are led by active developers and methodologists with a structured approach.",
+          title: "Experienced teachers",
+          description: "Classes are taught by active specialists with at least five years of experience.",
         },
         {
           icon: "laptop",
-          title: "Ready-to-learn environment",
-          description: "Laptops, internet, materials, and the digital platform are already prepared.",
+          title: "Laptop provided",
+          description: "Students can start even if they do not have a personal laptop.",
         },
         {
           icon: "dashboard",
-          title: "Parent dashboard",
-          description: "Parents can review attendance, homework, and overall progress after classes.",
+          title: "Parent monitoring",
+          description: "Homework, coins, and attendance are visible in one place for parents.",
         },
         {
           icon: "check",
-          title: "Outcome-focused",
-          description: "Each module ends with a project, guidance, and a clear next learning step.",
+          title: "Certificate",
+          description: "Students receive an official certificate after successfully completing the course.",
         },
         {
           icon: "calendar",
-          title: "Year-round rhythm",
-          description: "Learning momentum stays consistent even during school breaks and holiday periods.",
-        },
-      ],
-    },
-    courses: {
-      eyebrow: "Courses",
-      title: "Pick the Mars track that fits your child's interests",
-      description:
-        "There are tracks both for children just discovering tech and for teenagers already thinking about a future IT profession.",
-      price: "1,090,000 UZS / month",
-      priceNote: "12 lessons and platform included",
-      register: "Apply to a course",
-      items: [
-        {
-          ...sharedCourseStyle[0],
-          title: "Front-End",
-          description: "HTML, CSS, JavaScript, and React to turn ideas into polished interfaces.",
-          level: "Beginner",
-          age: "10-17 years",
-        },
-        {
-          ...sharedCourseStyle[1],
-          title: "Back-End",
-          description: "Node.js, APIs, databases, and server logic for strong technical foundations.",
-          level: "Intermediate",
-          age: "13-17 years",
-        },
-        {
-          ...sharedCourseStyle[2],
-          title: "Game Dev",
-          description: "Scratch, Python, and game logic as a fun gateway into programming.",
-          level: "Beginner",
-          age: "9-14 years",
-        },
-        {
-          ...sharedCourseStyle[3],
-          title: "Mobile Dev",
-          description: "Mobile app structure, UX thinking, and hands-on prototype building.",
-          level: "Intermediate",
-          age: "13-17 years",
-        },
-      ],
-      includedTitle: "Included in the fee",
-      includedItems: [
-        "12 lessons and practical workshops",
-        "Space platform with parent monitoring",
-        "Laptop access and coworking zone",
-        "Assistant mentor and monthly reports",
-        "Weekend events and mini activities",
-        "Certificate and next-step recommendation",
-      ],
-    },
-    roadmap: {
-      eyebrow: "Student journey",
-      title: "A clear roadmap from curiosity to future career direction",
-      description:
-        "The redesigned landing shows parents exactly how a child progresses through the program, which makes the experience feel more transparent and premium.",
-      steps: [
-        {
-          stage: "01",
-          title: "Diagnostics and interest matching",
-          description: "A free test and short consultation help us recommend the right learning track.",
-        },
-        {
-          stage: "02",
-          title: "Foundations and learning discipline",
-          description: "The first weeks establish fundamentals, rhythm, and a habit of practical work.",
-        },
-        {
-          stage: "03",
-          title: "Portfolio-ready projects",
-          description: "Students begin building visible outcomes they can proudly show to parents and peers.",
-        },
-        {
-          stage: "04",
-          title: "Next specialization route",
-          description: "By the end of the course, each student gets guidance on the strongest next direction.",
+          title: "Classes all year round",
+          description: "Learning continues in both summer and winter without losing momentum.",
         },
       ],
     },
     platform: {
-      eyebrow: "Platform and control",
-      title: "4 tools that connect students and parents in one ecosystem",
+      eyebrow: "Technology",
+      title: "4 strong tools for learning control",
       description:
-        "Mars IT keeps progress moving beyond the classroom through homework visibility, reports, mentor support, and a structured personal plan.",
-      helper: "One clear system for tracking progress, asking questions, and staying aligned",
+        "Dedicated tools for students and parents make the learning experience more transparent and consistent.",
+      helper: "A clear monitoring system for both students and parents",
       items: [
         {
           ...sharedPlatformItems[0],
-          title: "Space platform",
-          description: "Homework, coins, materials, and performance indicators live inside one account.",
-          badge: "Student + Parent UI",
+          title: "Online platform",
+          description:
+            "The Space platform brings together homework, coins, lesson materials, and learning progress in one place.",
+          badge: "Space platform",
         },
         {
           ...sharedPlatformItems[1],
           title: "Second teacher",
-          description: "An extra mentor supports missed lessons, homework questions, and difficult topics.",
-          badge: "Support layer",
+          description: "An additional mentor helps with homework, unclear topics, and missed lessons.",
+          badge: "Ongoing support",
         },
         {
           ...sharedPlatformItems[2],
-          title: "Personal growth plan",
-          description: "Every month we outline where the student is heading and what should be strengthened next.",
+          title: "Personal plan",
+          description:
+            "Each month, an individual development plan is created based on the student's results and next stage.",
           badge: "Updated monthly",
         },
         {
           ...sharedPlatformItems[3],
           title: "Monthly report",
-          description: "Parents receive a readable report on growth, motivation, and learning discipline.",
-          badge: "Trust block",
+          description:
+            "Parents receive a clear report on the child's growth, strengths, and areas that need more work.",
+          badge: "For parents",
         },
       ],
     },
-    projects: {
-      eyebrow: "Student portfolio",
-      title: "Each track connects to a visible real-world mini project",
-      description:
-        "Showing project outcomes instead of only course descriptions makes the value more concrete for parents and more exciting for students.",
-      illustrationAlt: "Illustration of students working on projects inside a Mars-inspired tech lab",
+    courses: {
+      eyebrow: "Courses",
+      title: "Our learning tracks",
+      description: "Choose a course that matches the student's age, interests, and current level.",
+      price: "1,090,000 UZS / month",
+      priceNote: "includes 12 lessons",
+      register: "Apply",
       items: [
         {
-          title: "Mars Explorer Game",
-          track: "Game Dev",
-          age: "9-14 years",
-          description: "A Scratch game with characters, planets, and missions designed by the student.",
+          ...sharedCourses[0],
+          title: "Front-End",
+          description: "Foundations of HTML, CSS, JavaScript, and React.",
+          level: "Beginner",
+          age: "10-17 years",
         },
         {
-          title: "Parent Progress Dashboard",
-          track: "Front-End",
-          age: "12-17 years",
-          description: "A modern web dashboard with charts, cards, and progress indicators.",
-        },
-        {
-          title: "Branch Booking API",
-          track: "Back-End",
+          ...sharedCourses[1],
+          title: "Back-End",
+          description: "Node.js, APIs, databases, and server-side logic.",
+          level: "Intermediate",
           age: "13-17 years",
-          description: "A mini service for forms, branch selection, and lead flow logic.",
+        },
+        {
+          ...sharedCourses[2],
+          title: "Game Dev",
+          description: "Introduction to Scratch, Python, and game logic.",
+          level: "Beginner",
+          age: "9-14 years",
+        },
+        {
+          ...sharedCourses[3],
+          title: "Mobile Dev",
+          description: "Mobile app structure and real-project fundamentals.",
+          level: "Intermediate",
+          age: "13-17 years",
         },
       ],
-      cta: "Start the portfolio path",
-    },
-    campus: {
-      eyebrow: "Campus navigator",
-      title: "Branches, atmosphere, and a future 3D tour concept inside one section",
-      description:
-        "This upgraded block helps parents choose the right branch faster, feel the environment, and trust the brand before they even speak to a manager.",
-      tourBadge: "New experience",
-      tourTitle: "Interactive campus preview",
-      tourDescription:
-        "Branch cards, a visual map concept, and a future-ready 3D tour idea make the landing feel like a true flagship experience.",
-      illustrationAlt: "Mars-themed campus navigator illustration",
-      stats: [
-        { value: "7", label: "active branches" },
-        { value: "360°", label: "future-ready virtual tour concept" },
-        { value: "1 day", label: "average follow-up speed" },
-      ],
-      highlights: [
-        "Convenient branch selection across Tashkent",
-        "Bright, safe, and modern classrooms",
-        "Dedicated CTA and address block for each branch",
-      ],
-      register: "Apply to this branch",
-      branches: [
-        {
-          ...sharedBranches[0],
-          id: "01",
-          name: "Tinchlik",
-          address: "Beruniy Street 35A, near Tinchlik metro, next to Bursa restaurant.",
-        },
-        {
-          ...sharedBranches[1],
-          id: "02",
-          name: "Yunusobod",
-          address: "Yangishahar 10, Yunusobod district, near Mega Planet.",
-        },
-        {
-          ...sharedBranches[2],
-          id: "03",
-          name: "Chilonzor",
-          address: "8th quarter, house 2, Chilonzor district, near Rayxon national cuisine.",
-        },
-        {
-          ...sharedBranches[3],
-          id: "04",
-          name: "Mirzo-Ulugbek",
-          address: "Buyuk Ipak Yoli 152/1, Soul cafe, 4th floor.",
-        },
-        {
-          ...sharedBranches[4],
-          id: "05",
-          name: "Sergeli",
-          address: "Sugdiyona neighborhood, opposite Besh Qozon.",
-        },
-        {
-          ...sharedBranches[5],
-          id: "06",
-          name: "Mirobod",
-          address: "Taras Shevchenko Street 24/1, near Oybek metro.",
-        },
-        {
-          ...sharedBranches[6],
-          id: "07",
-          name: "Minor",
-          address: "Kiyev residential area 3A, near Minor mosque.",
-        },
+      includedTitle: "What is included in the price?",
+      includedItems: [
+        "12 lessons",
+        "Online platform",
+        "Free Wi-Fi",
+        "Assistant teacher",
+        "Sunday events",
+        "Laptop during class",
       ],
     },
     team: {
       eyebrow: "Team",
-      title: "Founders and mentors behind the flagship learning experience",
-      description:
-        "To strengthen trust, the landing keeps a strong human layer: founders and instructors remain a visible part of the brand story.",
+      title: "Founders",
+      description: "We work with experienced education entrepreneurs and active developers.",
       founders: [
         { ...sharedFounders[0], role: "Founder & CEO" },
         { ...sharedFounders[1], role: "Founder & COO" },
         { ...sharedFounders[2], role: "Founder & CTO" },
       ],
-      teachersEyebrow: "Mentors",
-      teachersTitle: "Lessons are led by professional mentors and active developers",
+      teachersEyebrow: "Teachers",
+      teacherTitles: {
+        uz: "Darslarni professional ustozlar o'tadi",
+        ru: "Уроки проводят профессиональные преподаватели",
+        en: "Lessons are taught by professional instructors",
+      },
       teachers: [
         { ...sharedTeachers[0], role: "Front-End developer" },
         { ...sharedTeachers[1], role: "Front-End developer" },
@@ -1630,78 +1309,134 @@ const translations: Record<Lang, SiteContent> = {
       ],
     },
     testimonials: {
-      eyebrow: "Trust and testimonials",
-      title: "What do parents value most?",
-      description:
-        "Before the final CTA, the page combines emotional reassurance with measurable proof to support stronger conversion.",
-      roleLabel: "Mars IT parent",
-      stats: [
-        { value: "95%", label: "would recommend us" },
-        { value: "24/7", label: "Telegram communication" },
-        { value: "Monthly", label: "progress reporting" },
-      ],
+      eyebrow: "Testimonials",
+      title: "What do parents say?",
+      description: "The impact is visible not only in coursework, but also in the child's curiosity and discipline.",
+      roleLabel: "Parent at Mars IT School",
       items: [
         {
           name: "Munisa Fayzullayeva",
-          quote: "My child is not only attending classes now, but also trying to build things independently at home and talk about new ideas.",
-          result: "Curiosity turned into visible output",
+          quote: "No matter which profession my child chooses in the future, I believe IT literacy is essential.",
         },
         {
           name: "Nazir Rixsiboev",
-          quote: "My grandson became much more confident. The computer is no longer just for games, it became a tool for creation.",
-          result: "Motivation and discipline both improved",
+          quote: "During this time, my grandson's interest grew noticeably and he became much more eager to learn.",
+        },
+        {
+          name: "Baxrom Abduqayumov",
+          quote: "Children receive special attention here, which is why I confidently entrusted my kids to this school.",
         },
         {
           name: "Dilafruz Maksumova",
-          quote: "What mattered most to me as a parent was transparency: I can see progress and quickly reach the teacher when needed.",
-          result: "The platform and feedback built trust",
+          quote: "I am very satisfied with the knowledge my child is getting, and the teachers are truly strong.",
+        },
+        {
+          name: "Saodat Umarova",
+          quote: "My child liked the center from the very first lesson, and the results started to show quickly.",
+        },
+        {
+          name: "Mohidil Soipova",
+          quote: "After joining Mars IT, my son seriously started wanting to become a programmer.",
+        },
+      ],
+    },
+    branches: {
+      eyebrow: "Branches",
+      title: "Choose the branch closest to you",
+      description: "Our branches across Tashkent make it easy to find the most convenient location for your child.",
+      register: "Apply to this branch",
+      items: [
+        {
+          ...sharedBranches[0],
+          id: "Branch 1",
+          name: "Tinchlik",
+          address: 'Beruniy Street 35A, near Tinchlik metro station, next to "Bursa" restaurant.',
+        },
+        {
+          ...sharedBranches[1],
+          id: "Branch 2",
+          name: "Yunusobod",
+          address: 'Yunusobod district, Yangishahar 10, near "Mega Planet".',
+        },
+        {
+          ...sharedBranches[2],
+          id: "Branch 3",
+          name: "Chilonzor",
+          address: 'Chilonzor district, 8th quarter, house 2, near "Rayxon" national cuisine.',
+        },
+        {
+          ...sharedBranches[3],
+          id: "Branch 4",
+          name: "Mirzo-Ulugbek",
+          address: 'Buyuk Ipak Yoli 152/1, "Soul" cafe, 4th floor.',
+        },
+        {
+          ...sharedBranches[4],
+          id: "Branch 5",
+          name: "Sergeli",
+          address: 'Sergeli district, Sug\'diyona neighborhood, opposite "Besh Qozon".',
+        },
+        {
+          ...sharedBranches[5],
+          id: "Branch 6",
+          name: "Mirobod",
+          address: 'Taras Shevchenko Street 24/1, near "Oybek" metro station.',
+        },
+        {
+          ...sharedBranches[6],
+          id: "Branch 7",
+          name: "Minor",
+          address: 'Yunusobod district, Kiyev residential area 3A, near "Minor" mosque.',
         },
       ],
     },
     faq: {
       eyebrow: "FAQ",
-      title: "Clear answers to common parent questions",
-      description: "Useful SEO text content that also helps parents quickly find the information they need.",
+      title: "Frequently asked questions",
+      description: "Short and clear answers to the questions parents ask most often.",
       items: [
         {
-          question: "How much do Mars IT courses cost?",
+          question: "How much does it cost?",
           answer:
-            "The standard package costs 1,090,000 UZS per month and includes 12 lessons, the learning platform, coworking access, mentor support, and laptop use during classes.",
+            "The course fee is 1,090,000 UZS per month. This includes 12 lessons, the online platform, coworking zone, assistant teacher, and a laptop during class.",
         },
         {
-          question: "What if my child does not have a personal laptop?",
-          answer: "That is not a problem. A laptop is provided by the center during lessons.",
+          question: "What is needed for classes?",
+          answer:
+            "A student ideally needs a laptop, but the center can provide one if necessary. During the first lesson we help install all required software.",
         },
         {
-          question: "How can parents track their child's progress?",
-          answer:
-            "Through the Space platform and monthly reports, parents can view homework, attendance, progress, and teacher recommendations.",
+          question: "What if my child does not have a laptop?",
+          answer: "That is not a problem. Our center provides a laptop during lessons.",
         },
         {
-          question: "Which branches are available in Tashkent?",
-          answer:
-            "Current branches include Tinchlik, Yunusobod, Chilonzor, Mirzo-Ulugbek, Sergeli, Mirobod, and Minor.",
+          question: "Do classes continue in summer?",
+          answer: "Yes, learning at Mars IT School continues all year round without stopping.",
         },
         {
-          question: "Can we find the right track before enrolling?",
+          question: "Will my child lose interest?",
           answer:
-            "Yes. A free diagnostics session and short consultation help us recommend the most suitable track for the child.",
+            "No. We structure classes around practical tasks, game elements, and visible quick wins that keep motivation high.",
+        },
+        {
+          question: "Is a certificate provided after the course?",
+          answer: "Yes, students receive a certificate after successfully completing the course.",
         },
       ],
     },
     cta: {
-      eyebrow: "Free diagnostics",
-      title: "We will help you choose the right IT direction for your child",
+      eyebrow: "Free test",
+      title: "Open the door to IT for your child",
       description:
-        "The form is short, mobile-friendly, and optimized for smooth conversion. Once submitted, the Mars IT team will contact you soon.",
+        "Leave your details for a career-orientation test. Our specialists will contact you and recommend the most suitable track for your child.",
       benefits: [
-        "Recommendation for the right track and nearest branch",
-        "A quick explanation of the parent monitoring system",
-        "Fast registration for a free lesson or diagnostics test",
+        "A complete roadmap from beginner level to applied specialisation.",
+        "A clear and regular monitoring system for parents.",
+        "Monthly reports and personal recommendations.",
       ],
-      formEyebrow: "Lead form",
-      formTitle: "Leave your contact details",
-      formDescription: "A name and phone number are enough. The rest is captured automatically.",
+      formEyebrow: "Registration",
+      formTitle: "Leave your details",
+      formDescription: "The form is optimized for mobile screens and works comfortably at full width.",
       nameLabel: "Your name",
       namePlaceholder: "Your name",
       phoneLabel: "Your phone number",
@@ -1709,7 +1444,7 @@ const translations: Record<Lang, SiteContent> = {
       submit: "Submit",
       submitting: "Submitting...",
       extraContact: "Extra contact",
-      telegramAsk: "Ask via Telegram",
+      telegramAsk: "Ask a question via Telegram",
       success: "Your request has been sent. We will contact you soon.",
       error: "Something went wrong. Please try again.",
       validation: {
@@ -1720,19 +1455,18 @@ const translations: Record<Lang, SiteContent> = {
     },
     footer: {
       description:
-        "A modern IT school in Tashkent with a Mars atmosphere, strong visuals, conversion-focused content, and a parent-friendly system.",
-      linksTitle: "Sections",
+        "An interactive, practical, and results-driven IT learning environment for students aged 9 to 17.",
+      linksTitle: "Links",
       contactTitle: "Contact",
-      trustTitle: "Why parents trust us",
+      trustTitle: "Trust",
       location: "Tashkent, Uzbekistan",
       trustItems: [
-        "Free diagnostics, a trial lesson, and fast consultation are available.",
-        "Branches, platform, and mentors work together as one ecosystem.",
-        "Parents get a dedicated communication channel and regular reporting.",
+        "Trial lesson and career-orientation test are available.",
+        "A parent monitoring and reporting system is included.",
+        "Quick Q&A is available through Telegram.",
       ],
       copyright: "All rights reserved.",
       quickCta: "Apply now",
-      courseLine: "Modern coding courses for children",
     },
   },
 };

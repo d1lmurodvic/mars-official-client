@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import SitePage from "../../components/SitePage";
 import { buildPageMetadata } from "../../lib/seo";
 import { getSiteContent, type Lang } from "../../lib/translations";
@@ -8,7 +8,7 @@ type PageProps = {
 };
 
 function resolveLocale(value: string): Lang | null {
-  if (value === "uz" || value === "ru" || value === "en") {
+  if (value === "ru" || value === "en") {
     return value;
   }
 
@@ -16,7 +16,7 @@ function resolveLocale(value: string): Lang | null {
 }
 
 export function generateStaticParams() {
-  return [{ lang: "uz" }, { lang: "ru" }, { lang: "en" }];
+  return [{ lang: "ru" }, { lang: "en" }];
 }
 
 export async function generateMetadata({ params }: PageProps) {
@@ -32,6 +32,10 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function LocalePage({ params }: PageProps) {
   const { lang } = await params;
+
+  if (lang === "uz") {
+    redirect("/");
+  }
 
   const locale = resolveLocale(lang);
 

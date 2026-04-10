@@ -3,9 +3,20 @@ const toHighRes = (src: string) => src.replace("__-__resize__20x__", "__");
 export const IMAGES = {
   logo: "https://img.hhcdn.ru/employer-logo-round/5922378.jpeg",
   hero: "https://marsit.uz/images/tild6130-3462-4966-a366-613961623962__group_1000004774.webp",
-  illustrationHero: "/illustrations/mars-hero-scene.svg",
-  illustrationProjects: "/illustrations/mars-project-lab.svg",
-  illustrationCampus: "/illustrations/mars-campus-orbit.svg",
+  rocketPromo: "/parents/rocket-ref.webp",
+  parentStory1: "/parents/ref-01.webp",
+  parentStory2: "/parents/ref-02.webp",
+  parentStory3: "/parents/ref-03.webp",
+  platformCard1: "/platform/platform-01.webp",
+  platformCard2: "/platform/platform-02.webp",
+  platformCard3: "/platform/platform-03.webp",
+  platformCard4: "/platform/platform-04.webp",
+  platformCard5: "/platform/platform-05.webp",
+  platformCard6: "/platform/platform-06.webp",
+  platformCard7: "/platform/platform-07.webp",
+  platformCard8: "/platform/platform-08.webp",
+  platformCard9: "/platform/platform-09.webp",
+  platformCard10: "/platform/platform-10.webp",
   whoFor: "https://marsit.uz/images/tild6639-3230-4536-a461-323339393332__mars_itda_oqish_kiml.webp",
   classroom1: "https://marsit.uz/images/tild6533-3166-4531-a537-623432303863__group_1000004760.webp",
   classroom2: "https://marsit.uz/images/tild6132-3539-4038-b663-323630663061__group_1000004759.webp",
@@ -51,14 +62,72 @@ export const IMAGES = {
   branch4: toHighRes(
     "https://marsit.uz/images/tild6337-3966-4139-a365-303061633434__-__resize__20x__noroot.webp",
   ),
-  branch5:
-    "https://marsit.uz/images/tild6564-3630-4266-b962-376532343439__2025-07-04_125804.webp",
+  branch5: "/branches/sergeli.webp",
   branch6: toHighRes(
     "https://marsit.uz/images/tild3039-3233-4138-b734-346336666662__-__resize__20x__tinchmrs_1.webp",
   ),
   branch7: toHighRes(
     "https://marsit.uz/images/tild3130-6537-4137-b630-623361656134__-__resize__20x__photo_2025-06-19_010.webp",
   ),
+} as const;
+
+export const parentStoryCards = [
+  {
+    src: IMAGES.parentStory1,
+    alt: "Parents can see practical progress through real project learning visuals.",
+  },
+  {
+    src: IMAGES.parentStory2,
+    alt: "Parents can explore creative and technical learning paths for children.",
+  },
+  {
+    src: IMAGES.parentStory3,
+    alt: "Parents can track flexible blended learning visuals for their child.",
+  },
+] as const;
+
+export const platformGalleryCards = [
+  {
+    src: IMAGES.platformCard1,
+    alt: "A child completes tasks matched to their current level.",
+  },
+  {
+    src: IMAGES.platformCard2,
+    alt: "Career test card inside the Mars IT platform.",
+  },
+  {
+    src: IMAGES.platformCard3,
+    alt: "Personal study plan card inside the Mars IT platform.",
+  },
+  {
+    src: IMAGES.platformCard4,
+    alt: "Video explanations for lessons and assignments.",
+  },
+  {
+    src: IMAGES.platformCard5,
+    alt: "Mentor support through chat and platform help.",
+  },
+  {
+    src: IMAGES.platformCard6,
+    alt: "Mentors are available for communication every day.",
+  },
+  {
+    src: IMAGES.platformCard7,
+    alt: "Daily homework tasks are visible in the platform.",
+  },
+  {
+    src: IMAGES.platformCard8,
+    alt: "Internal points system that rewards progress.",
+  },
+  {
+    src: IMAGES.platformCard10,
+    alt: "Internal shop for spending collected points.",
+  },
+] as const;
+
+export const platformGalleryBanner = {
+  src: IMAGES.platformCard9,
+  alt: "Mars IT consultation banner.",
 } as const;
 
 export const aboutShowcase = [

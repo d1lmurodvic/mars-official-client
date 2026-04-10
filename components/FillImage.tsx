@@ -4,6 +4,7 @@ type FillImageProps = {
   src: string;
   alt: string;
   sizes: string;
+  preload?: boolean;
   priority?: boolean;
   className?: string;
 };
@@ -12,6 +13,7 @@ export default function FillImage({
   src,
   alt,
   sizes,
+  preload,
   priority = false,
   className = "",
 }: FillImageProps) {
@@ -20,7 +22,7 @@ export default function FillImage({
       src={src}
       alt={alt}
       fill
-      priority={priority}
+      preload={preload ?? priority}
       sizes={sizes}
       quality={85}
       className={className}

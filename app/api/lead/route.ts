@@ -1,7 +1,6 @@
 export const dynamic = "force-dynamic";
 
 type LeadPayload = {
-  fbp?: string;
   landingUrl?: string;
   name?: string;
   page?: string;
@@ -34,10 +33,9 @@ export async function POST(request: Request) {
   }
 
   const params = new URLSearchParams({
-    fbp: payload.fbp?.trim() || "",
     landing_url: payload.landingUrl?.trim() || DEFAULT_LANDING_URL,
     name,
-    page: payload.page?.trim() || "/uz",
+    page: payload.page?.trim() || "uz",
     phone,
     referrer: payload.referrer?.trim() || "",
   });

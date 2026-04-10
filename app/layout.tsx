@@ -1,38 +1,12 @@
-import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
   preload: false,
-  variable: "--font-sans",
 });
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-  variable: "--font-display",
-});
-
-const themeInitScript = `
-  try {
-    var root = document.documentElement;
-    var storageKey = "marsit-theme";
-    var stored = window.localStorage.getItem(storageKey);
-    var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    var theme = stored === "dark" || stored === "light" ? stored : system;
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-    var pathLang = window.location.pathname.split("/")[1];
-    if (pathLang === "uz" || pathLang === "ru" || pathLang === "en") {
-      root.lang = pathLang;
-    }
-  } catch (error) {
-    document.documentElement.dataset.theme = "light";
-  }
-`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://marsit.uz"),
@@ -41,19 +15,27 @@ export const metadata: Metadata = {
     template: "%s | Mars IT School",
   },
   description:
-    "Mars-themed IT school for children in Tashkent with strong visuals, SEO-friendly content, and conversion-focused landing experiences.",
+    "Bolalar uchun zamonaviy dasturlash kurslari, Toshkent bo'ylab filiallar va bepul proforientatsion test.",
   applicationName: "Mars IT School",
   keywords: [
     "Mars IT",
     "Mars IT School",
-    "coding for kids in Tashkent",
-    "IT school Uzbekistan",
-    "programming courses for children",
+    "dasturlash kurslari",
+    "bolalar uchun IT",
+    "Toshkent",
+    "programming school",
+    "coding for kids",
+    "IT school Tashkent",
+    "robototexnika va dasturlash",
+    "frontend backend kurslari",
+    "game development for kids",
+    "english speaking coding school",
+    "uzbekistan coding academy",
   ],
   icons: {
-    icon: "/icon.svg?v=3",
-    shortcut: "/icon.svg?v=3",
-    apple: "/icon.svg?v=3",
+    icon: "/icon.svg?v=2",
+    shortcut: "/icon.svg?v=2",
+    apple: "/icon.svg?v=2",
   },
   robots: {
     index: true,
@@ -75,26 +57,14 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff7ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#140904" },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uz" suppressHydrationWarning className="scroll-smooth">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body
-        className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} bg-[var(--page-bg)] text-[var(--text-primary)] antialiased`}
-      >
+    <html lang="uz" className="scroll-smooth">
+      <body className={`${plusJakartaSans.className} bg-white text-slate-950 antialiased`}>
         {children}
       </body>
     </html>
